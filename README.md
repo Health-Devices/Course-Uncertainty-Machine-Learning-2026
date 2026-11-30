@@ -59,7 +59,7 @@ Reading: Chapters 8.2 and 10 from [Villani, Mattias, (2025), Bayesian Learning.]
 
 ---
 
-## [Topic 4 Kalman and particle filters](/Lec4)
+### [Topic 4 Kalman and particle filters](/Lec4)
 **Lecture**  
 [Lec4 State space models](/Lec4/ssm_slides.pdf) \
 [Lec4 Kalman filter](/Lec4/Kalman_filter_slides.pdf) \
@@ -76,7 +76,7 @@ Chapters 17 from [Villani, Mattias, (2025), Bayesian Learning.](https://github.c
 [Kalman and Bayesian Filters in Python by Roger Labbe](https://drive.google.com/file/d/0By_SW19c1BfhSVFzNHc0SjduNzg/view?resourcekey=0-41olC9ht9xE3wQe2zHZ45A)
 
 ---
-## [Topic 5 Variational inference](/Lec5)
+### [Topic 5 Variational inference](/Lec5)
 **Lecture**  
 [Lec5 Variational inference](/Lec5/VariationalInference.pdf) \
 [Lec5 Variational inference Computational Aspects](/Lec5/VariationalInference_Computational.pdf)
@@ -88,7 +88,7 @@ Code: [Lec 5 Notebook1: VI](/Lec5/From_entropy_to_SVI2.ipynb) \
 Reading:
 
 ---
-## [Topic 6 Variational Autoencoders and Bayesian Neural Networks](/Lec6)
+### [Topic 6 Variational Autoencoders and Bayesian Neural Networks](/Lec6)
 **Lecture**  
 [Lec6 Neural Networks as Parameterizers of Probability Distributions](/Lec6/NN_Parameterization.pdf) \
 [Lec6 Variational autoencoders](/Lec6/VAE.pdf) \
@@ -104,7 +104,7 @@ Reading: An Introduction to Variational Autoencoder by D.P. Kingma and M. Wellin
 [DPM 2 - Variational Inference for Deep Continuous LVMs](https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/DL2/deep_probabilistic_models_II/tutorial_2b.html) by Wilker Aziz.
 
 ---
-## [Topic 7 Calibration and Conformal Prediction](/Lec7)
+### [Topic 7 Calibration and Conformal Prediction](/Lec7)
 **Lecture**  
 [Lec7 Proper Scoring Rules and Calibration](/Lec7/Proper_Scoring_Rules_and_Calibration.pdf) \
 [Lec7 Conformal Prediction](/Lec7/Conformal_Prediction.pdf)
@@ -118,10 +118,10 @@ Reading: Kevin P. Murphy. Probabilistic Machine Learning: Advanced Topics. (Cali
 
 
 ---
-## [Topic 8 Sensor Fusion](/Lec8)
+### [Topic 8 Sensor Fusion](/Lec8)
 **Lecture**  
-[Lec8 Sensor Fusion and Association](/Lec8/Sensor_Fusion.pdf)
-
+[Lec8 Sensor Fusion and Association](/Lec8/Sensor_Fusion.pdf) \
+[Lec10 Multimodal Learning](/Lec10/MultimodalLearning.pdf)
 
 Code: [Lec 8 Notebook: Sensor Fusion and Association](/Lec8/notebook_traditional_fusion.ipynb) \
 [Lec 8 Notebook: Covariance intersection](/Lec8/ci_vs_kf.ipynb)
@@ -133,7 +133,26 @@ Li, X. R., & Jilkov, V. P. (2001).
 
 ---
 
-## [Topic 9 Diffusion models](/Lec9)
+### [Topic 9 Sequential decision making](/Lec11)
+**Lecture**  
+[Lec11 Decision Making Under Uncertainty](/Lec11/Ch34_Decision_Making_Under_Uncertainty.pdf) \
+[Lec11 Reinforcement Learning](/Lec11/ch_35_Reinforcement_Learning.pdf) \
+[Lec11 Deep Reinforcement Learning for UAVs](/Lec11/UAV_SAC_example.pptx)
+
+Reading:
+Reading: Kevin P. Murphy. Probabilistic Machine Learning: Advanced Topics. (Chapters 34 and 35)
+
+---
+### [Topic 10 Review](/Lec12)
+**Lecture**  
+[Lec12 Review Problems](/Lec12/FinalLectureReview.pdf) \
+[Lec12 Course Summary, Gaps and Future Directions](/Lec12/FinalLectureSlides.pdf)
+
+---
+
+## Covered in previous offerings of this course.
+
+### [Topic 9 Diffusion models](/Lec9)
 **Lecture**  
 [Lec9 Diffusion Models](/Lec9/Diffusion_Models_Uncertainty_in_ML_course_2026.pdf) \
 [Lec9 Sample generated image by diffusion model
@@ -151,7 +170,7 @@ Video:
 Michael Elad, A Course on Generative AI - Diffusion Models, New Frontiers in Image Processing, 4. [Diving Deeper](https://www.youtube.com/watch?v=aPoGqE4oabc&list=PL0H3pMD88m8XPBlWoWGyal45MtnwKLSkQ&index=5), 2024
 
 ---
-## [Topic 10 Multimodal Learning and Attention](/Lec10)
+### [Topic 10 Multimodal Learning and Attention](/Lec10)
 **Lecture**  
 [Lec10 Multimodal Learning](/Lec10/MultimodalLearning.pdf) \
 [Lec10 Attention, Transformers, and Fusion](/Lec10/AttentionTransformerFusion.pdf)
@@ -169,21 +188,6 @@ Wojke, N., Bewley, A., & Paulus, D. (2017).
 *2017 IEEE International Conference on Image Processing (ICIP).*  
 https://doi.org/10.48550/arXiv.1703.07402 \
 
----
-## [Topic 11 Sequential decision making](/Lec11)
-**Lecture**  
-[Lec11 Decision Making Under Uncertainty](/Lec11/Ch34_Decision_Making_Under_Uncertainty.pdf) \
-[Lec11 Reinforcement Learning](/Lec11/ch_35_Reinforcement_Learning.pdf) \
-[Lec11 Deep Reinforcement Learning for UAVs](/Lec11/UAV_SAC_example.pptx)
-
-Reading:
-Reading: Kevin P. Murphy. Probabilistic Machine Learning: Advanced Topics. (Chapters 34 and 35)
-
----
-## [Topic 12 Review](/Lec12)
-**Lecture**  
-[Lec12 Review Problems](/Lec12/FinalLectureReview.pdf) \
-[Lec12 Course Summary, Gaps and Future Directions](/Lec12/FinalLectureSlides.pdf)
 
 
 ---
