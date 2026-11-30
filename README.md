@@ -121,7 +121,7 @@ Reading: Kevin P. Murphy. Probabilistic Machine Learning: Advanced Topics. (Cali
 ### [Topic 8 Sensor Fusion](/Lec8)
 **Lecture**  
 [Lec8 Sensor Fusion and Association](/Lec8/Sensor_Fusion.pdf) \
-[Lec10 Multimodal Learning](/Lec10/MultimodalLearning.pdf)
+[Lec8 Multimodal Learning](/Lec10/MultimodalLearning.pdf)
 
 Code: [Lec 8 Notebook: Sensor Fusion and Association](/Lec8/notebook_traditional_fusion.ipynb) \
 [Lec 8 Notebook: Covariance intersection](/Lec8/ci_vs_kf.ipynb)
@@ -133,35 +133,35 @@ Li, X. R., & Jilkov, V. P. (2001).
 
 ---
 
-### [Topic 9 Sequential decision making](/Lec11)
+### [Topic 9 Sequential decision making](/Lec9)
 **Lecture**  
-[Lec11 Decision Making Under Uncertainty](/Lec11/Ch34_Decision_Making_Under_Uncertainty.pdf) \
-[Lec11 Reinforcement Learning](/Lec11/ch_35_Reinforcement_Learning.pdf) \
-[Lec11 Deep Reinforcement Learning for UAVs](/Lec11/UAV_SAC_example.pptx)
+[Lec9 Decision Making Under Uncertainty](/Lec9/Ch34_Decision_Making_Under_Uncertainty.pdf) \
+[Lec9 Reinforcement Learning](/Lec9/ch_35_Reinforcement_Learning.pdf) \
+[Lec9 Deep Reinforcement Learning for UAVs](/Lec9/UAV_SAC_example.pptx)
 
 Reading:
 Reading: Kevin P. Murphy. Probabilistic Machine Learning: Advanced Topics. (Chapters 34 and 35)
 
 ---
-### [Topic 10 Review](/Lec12)
+### [Topic 10 Review](/Lec10)
 **Lecture**  
-[Lec12 Review Problems](/Lec12/FinalLectureReview.pdf) \
-[Lec12 Course Summary, Gaps and Future Directions](/Lec12/FinalLectureSlides.pdf)
+[Lec10 Review Problems](/Lec10/FinalLectureReview.pdf) \
+[Lec10 Course Summary, Gaps and Future Directions](/Lec10/FinalLectureSlides.pdf)
 
 ---
 
 ## Covered in previous offerings of this course.
 
-### [Topic 9 Diffusion models](/Lec9)
+### [Topic 9 Diffusion models](/Lec11)
 **Lecture**  
-[Lec9 Diffusion Models](/Lec9/Diffusion_Models_Uncertainty_in_ML_course_2026.pdf) \
-[Lec9 Sample generated image by diffusion model
-](/Lec9/GeneratedSample.pptx)
+[Lec11 Diffusion Models](/Lec11/Diffusion_Models_Uncertainty_in_ML_course_2026.pdf) \
+[Lec11 Sample generated image by diffusion model
+](/Lec11/GeneratedSample.pptx)
 
 
-Code: [Lec 9 Notebook: Diffusion Models Nodebook](/Lec9/Diffusion_Session_Notebook_v2.ipynb) \
-[Lec 9 Notebook: Real DiffusionDet inference demo](/Lec9/DiffusionDet_real_inference_demo.ipynb) \
-[SANA diffusion trajectory notebook](/Lec9/SANA_diffusion_trajectory_notebook.ipynb)
+Code: [Lec 11 Notebook: Diffusion Models Nodebook](/Lec11/Diffusion_Session_Notebook_v2.ipynb) \
+[Lec 11 Notebook: Real DiffusionDet inference demo](/Lec11/DiffusionDet_real_inference_demo.ipynb) \
+[SANA diffusion trajectory notebook](/Lec11/SANA_diffusion_trajectory_notebook.ipynb)
 
 Reading:
 Chen, Shoufa, et al. "Diffusiondet: Diffusion model for object detection." Proceedings of the IEEE/CVF international conference on computer vision. 2023.
@@ -170,12 +170,12 @@ Video:
 Michael Elad, A Course on Generative AI - Diffusion Models, New Frontiers in Image Processing, 4. [Diving Deeper](https://www.youtube.com/watch?v=aPoGqE4oabc&list=PL0H3pMD88m8XPBlWoWGyal45MtnwKLSkQ&index=5), 2024
 
 ---
-### [Topic 10 Multimodal Learning and Attention](/Lec10)
+### [Topic 12 Multimodal Learning and Attention](/Lec12)
 **Lecture**  
-[Lec10 Multimodal Learning](/Lec10/MultimodalLearning.pdf) \
-[Lec10 Attention, Transformers, and Fusion](/Lec10/AttentionTransformerFusion.pdf)
+[Lec12 Multimodal Learning](/Lec12/MultimodalLearning.pdf) \
+[Lec12 Attention, Transformers, and Fusion](/Lec12/AttentionTransformerFusion.pdf)
 
-Code: [Lec 10 Notebook: Attention and Fusion](/Lec10/AttentionFusion.ipynb)
+Code: [Lec 12 Notebook: Attention and Fusion](/Lec12/AttentionFusion.ipynb)
 
 Videos:\
 [Attention and Transformers](https://www.youtube.com/watch?v=RQowiOF_FvQ), Lecture 8, Stanford CS231N, Spring 2025.
