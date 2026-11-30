@@ -152,7 +152,7 @@ Reading: Kevin P. Murphy. Probabilistic Machine Learning: Advanced Topics. (Chap
 
 ## Covered in previous offerings of this course.
 
-### [Topic 9 Diffusion models](/Lec11)
+### [Topic 11 Diffusion models](/Lec11)
 **Lecture**  
 [Lec11 Diffusion Models](/Lec11/Diffusion_Models_Uncertainty_in_ML_course_2026.pdf) \
 [Lec11 Sample generated image by diffusion model
