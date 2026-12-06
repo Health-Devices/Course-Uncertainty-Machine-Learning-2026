@@ -121,7 +121,7 @@ Reading: Kevin P. Murphy. Probabilistic Machine Learning: Advanced Topics. (Cali
 ### [Topic 8 Sensor Fusion](/Lec8)
 **Lecture**  
 [Lec8 Sensor Fusion and Association](/Lec8/Sensor_Fusion.pdf) \
-[Lec8 Multimodal Learning](/Lec10/MultimodalLearning.pdf)
+[Lec8 Multimodal Learning](/Lec8/MultimodalLearning.pdf)
 
 Code: [Lec 8 Notebook: Sensor Fusion and Association](/Lec8/notebook_traditional_fusion.ipynb) \
 [Lec 8 Notebook: Covariance intersection](/Lec8/ci_vs_kf.ipynb)
@@ -137,7 +137,10 @@ Li, X. R., & Jilkov, V. P. (2001).
 **Lecture**  
 [Lec9 Decision Making Under Uncertainty](/Lec9/Ch34_Decision_Making_Under_Uncertainty.pdf) \
 [Lec9 Reinforcement Learning](/Lec9/ch_35_Reinforcement_Learning.pdf) \
-[Lec9 Deep Reinforcement Learning for UAVs](/Lec9/UAV_SAC_example.pptx)
+
+Code: [Lec 9 Notebook: Bayesian Thompson Sampling](/Lec9/01_bandit_bayesian.ipynb) \
+[Lec 9 Notebook: Kalman Thompson Sampling](/Lec9/02_bandit_kalman.ipynb)
+[Lec 9 Notebook: Ensemble Thompson Sampling](/Lec9/03_bandit_ensemble.ipynb)
 
 Reading:
 Reading: Kevin P. Murphy. Probabilistic Machine Learning: Advanced Topics. (Chapters 34 and 35)
