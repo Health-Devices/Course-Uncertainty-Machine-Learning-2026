@@ -136,10 +136,10 @@ Li, X. R., & Jilkov, V. P. (2001).
 ### [Topic 9 Sequential decision making](/Lec9)
 **Lecture**  
 [Lec9 Decision Making Under Uncertainty](/Lec9/Ch34_Decision_Making_Under_Uncertainty.pdf) \
-[Lec9 Reinforcement Learning](/Lec9/ch_35_Reinforcement_Learning.pdf) \
+[Lec9 Reinforcement Learning](/Lec9/ch_35_Reinforcement_Learning.pdf) 
 
 Code: [Lec 9 Notebook: Bayesian Thompson Sampling](/Lec9/01_bandit_bayesian.ipynb) \
-[Lec 9 Notebook: Kalman Thompson Sampling](/Lec9/02_bandit_kalman.ipynb)
+[Lec 9 Notebook: Kalman Thompson Sampling](/Lec9/02_bandit_kalman.ipynb) \
 [Lec 9 Notebook: Ensemble Thompson Sampling](/Lec9/03_bandit_ensemble.ipynb)
 
 Reading:
