@@ -1,0 +1,7 @@
+# Needed to build the course website (not to run the lecture notebooks).
+jupyter-book==1.0.4.post1
+ipykernel
+numpy
+scipy
+matplotlib
+plotly>=5.20

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" width="560" height="190" role="img" aria-labelledby="g-title g-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="g-title">State space model as a graphical model</title>
+  <desc id="g-desc">A chain of hidden states z1, z2, z3, z4, each pointing to the next state and down to its own observation y1, y2, y3, y4, which are shaded because they are observed.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="560" height="190" rx="12" fill="#f8fafc"/>
+  <text x="18" y="58" font-size="12" fill="#475569">hidden</text>
+  <text x="18" y="148" font-size="12" fill="#475569">observed</text>
+  <g font-size="16" text-anchor="middle" fill="#0f172a">
+    <!-- states -->
+    <circle cx="120" cy="54" r="24" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <text x="120" y="60" font-style="italic">z<tspan font-size="11" dy="4">1</tspan></text>
+    <circle cx="230" cy="54" r="24" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <text x="230" y="60" font-style="italic">z<tspan font-size="11" dy="4">2</tspan></text>
+    <circle cx="340" cy="54" r="24" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <text x="340" y="60" font-style="italic">z<tspan font-size="11" dy="4">3</tspan></text>
+    <circle cx="450" cy="54" r="24" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <text x="450" y="60" font-style="italic">z<tspan font-size="11" dy="4">4</tspan></text>
+    <!-- observations -->
+    <circle cx="120" cy="144" r="24" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <text x="120" y="150" font-style="italic">y<tspan font-size="11" dy="4">1</tspan></text>
+    <circle cx="230" cy="144" r="24" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <text x="230" y="150" font-style="italic">y<tspan font-size="11" dy="4">2</tspan></text>
+    <circle cx="340" cy="144" r="24" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <text x="340" y="150" font-style="italic">y<tspan font-size="11" dy="4">3</tspan></text>
+    <circle cx="450" cy="144" r="24" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <text x="450" y="150" font-style="italic">y<tspan font-size="11" dy="4">4</tspan></text>
+    <text x="520" y="60">⋯</text>
+  </g>
+  <g stroke="#334155" stroke-width="2" marker-end="url(#ah)">
+    <line x1="145" y1="54" x2="203" y2="54"/>
+    <line x1="255" y1="54" x2="313" y2="54"/>
+    <line x1="365" y1="54" x2="423" y2="54"/>
+    <line x1="475" y1="54" x2="503" y2="54"/>
+    <line x1="120" y1="79" x2="120" y2="117"/>
+    <line x1="230" y1="79" x2="230" y2="117"/>
+    <line x1="340" y1="79" x2="340" y2="117"/>
+    <line x1="450" y1="79" x2="450" y2="117"/>
+  </g>
+</svg>
