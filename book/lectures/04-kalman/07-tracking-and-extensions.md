@@ -60,6 +60,7 @@ $$
 The aircraft flies a **circle**, which the constant-velocity model does not know about: the process noise $q$ has to absorb the turning. (With a much tighter turn, the same filter lags behind the aircraft and becomes worse than the raw measurements. See [Tuning and failure modes](06-tuning-failure-modes.md).) We use $\Delta t=0.5$, $q=0.5$ and $\sigma_x=\sigma_y=5$, and the filter starts with **zero velocity**.
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 dt, q, sigma = 0.5, 0.5, 5.0
 F1 = np.array([[1, dt], [0, 1]])
 Q1 = q * np.array([[dt**4 / 4, dt**3 / 2], [dt**3 / 2, dt**2]])

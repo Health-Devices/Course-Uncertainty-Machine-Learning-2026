@@ -39,7 +39,17 @@ Compared with the matrix filter, $\boldsymbol\mu_{t|t}\to \mu_{t|t}$ and $\bolds
 **Initialize:** $z_0\sim\mathcal N(\mu_0,\sigma_0^2)$. For $t=1,\dots,T$:
 
 - **Predict:** $\quad\mu_{t|t-1}=\mu_{t-1|t-1}, \qquad \sigma^2_{t|t-1}=\sigma^2_{t-1|t-1}+q_t$
-- **Update:** $\quad K_t=\dfrac{\sigma^2_{t|t-1}}{\sigma^2_{t|t-1}+r_t}, \qquad \mu_{t|t}=\mu_{t|t-1}+K_t\,(y_t-\mu_{t|t-1}), \qquad \sigma^2_{t|t}=(1-K_t)\,\sigma^2_{t|t-1}$
+- **Update:**
+
+  $$
+  K_t=\frac{\sigma^2_{t|t-1}}{\sigma^2_{t|t-1}+r_t},
+  \qquad
+  \mu_{t|t}=\mu_{t|t-1}+K_t\,(y_t-\mu_{t|t-1}),
+  $$
+
+  $$
+  \sigma^2_{t|t}=(1-K_t)\,\sigma^2_{t|t-1}
+  $$
 :::
 
 The variance $q_t$ makes uncertainty **grow** over time (prediction). The variance $r_t$ controls how much we **trust** each measurement (update).
@@ -76,6 +86,7 @@ Model: $w_t\sim\mathcal N(0,0.2^2)$ and $v_t\sim\mathcal N(0,0.5^2)$. Suppose th
 The same step in code:
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 mu, var = 2.0, 0.3**2          # posterior at t-1
 q, r = 0.2**2, 0.5**2          # process and measurement noise variances
 y = 2.6                        # new measurement
@@ -105,6 +116,7 @@ $$
 The known drift $s\Delta t$ moves the mean but adds no uncertainty. We simulate the robot and run the filter with $q=0.05$, $r=1$ and a prior variance $\sigma_0^2=1$.
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 from kalman import kf_1d   # the 1-D filter above, as a function
 
 rng = np.random.default_rng(4)

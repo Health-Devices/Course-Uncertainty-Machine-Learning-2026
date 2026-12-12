@@ -139,6 +139,7 @@ show(fig, height=430)
 The gain depends on $\boldsymbol\Sigma_{t|t-1}$, $\mathbf H_t$ and $\mathbf R_t$ only, **never on the innovation**. To see this, run the same filter on two data sets that differ only by an outlier at $t=10$:
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 rng = np.random.default_rng(1)
 T, q, r = 30, 0.1, 1.0
 z = np.cumsum(rng.normal(0, np.sqrt(q), T))
@@ -233,6 +234,7 @@ show(fig, height=500)
 For a time-invariant system the **steady-state Kalman filter** simply uses $K_\infty$ from the start. For the scalar random walk the fixed point can be found in closed form; in the matrix case it solves the **discrete algebraic Riccati equation (DARE)**. Both agree:
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 from scipy.linalg import solve_discrete_are
 
 q, r = 0.1, 1.0

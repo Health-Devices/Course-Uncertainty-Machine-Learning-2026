@@ -4,7 +4,7 @@
 
 A sensor reading, a model's prediction and a control decision are only as useful as our knowledge of how far we can trust them. This open course teaches the methods engineers use to quantify, propagate and evaluate uncertainty, starting with Bayesian modeling and Gaussian models and ending with Bayesian neural networks, calibration, conformal prediction and decision making.
 
-Each topic has lecture slides, notebooks that open in Google Colab with one click, and suggested reading. Lectures are being written up as book chapters with worked computations, interactive figures and exercises, starting with [the Kalman filter](book/lectures/04-kalman/01-bayesian-filtering.md).
+Each topic has lecture slides, notebooks that open in Google Colab with one click, and suggested reading. Lectures are being written up as book chapters with worked computations, interactive figures and exercises, starting with [the Kalman filter](book/lectures/04-kalman/01-bayesian-filtering.md) and [particle filters](book/lectures/04-particle/01-monte-carlo-importance-sampling.md).
 
 ```{image} book/images/learning-path.svg
 :alt: Course learning path. Part I Foundations, chapters 1 to 3. Part II Inference over time, chapter 4. Part III Deep probabilistic models, chapters 5 and 6. Part IV Trust and decisions, chapters 7 to 9. Then the course review.

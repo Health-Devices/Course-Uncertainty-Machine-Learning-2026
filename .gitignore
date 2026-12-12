@@ -2,3 +2,4 @@
 _build/
 .ipynb_checkpoints/
 book/_static/plotly.min.js
+__pycache__/
