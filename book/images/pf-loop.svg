@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-labelledby="pf-title pf-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="pf-title">One iteration of the bootstrap particle filter</title>
+  <desc id="pf-desc">Initialize, then repeat: propagate particles with the motion model, weight them with the likelihood of the new observation, normalize, resample if the effective sample size is below the threshold, compute the estimate, and move to the next time step.</desc>
+  <defs>
+    <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="300" rx="14" fill="#f8fafc"/>
+  <g font-size="13" fill="#0f172a" text-anchor="middle">
+    <!-- inputs -->
+    <rect x="232" y="14" width="150" height="40" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-dasharray="5 4"/>
+    <text x="307" y="39">motion model f_z, u_k</text>
+    <rect x="422" y="14" width="150" height="40" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-dasharray="5 4"/>
+    <text x="497" y="39">observation y_k</text>
+
+    <!-- top row -->
+    <rect x="30" y="84" width="160" height="74" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="110" y="110" font-weight="700">Initialize</text>
+    <text x="110" y="130">z₀⁽ᵐ⁾ ~ p(z₀)</text>
+    <text x="110" y="148">w₀⁽ᵐ⁾ = 1/M</text>
+
+    <rect x="232" y="84" width="150" height="74" rx="10" fill="#e8f0fe" stroke="#2563eb"/>
+    <text x="307" y="110" font-weight="700">1. Propagate</text>
+    <text x="307" y="132">zₖ⁽ᵐ⁾ ~ p(zₖ | zₖ₋₁⁽ᵐ⁾)</text>
+
+    <rect x="422" y="84" width="150" height="74" rx="10" fill="#e8f0fe" stroke="#2563eb"/>
+    <text x="497" y="110" font-weight="700">2. Weight</text>
+    <text x="497" y="132">w × p(yₖ | zₖ⁽ᵐ⁾)</text>
+
+    <rect x="612" y="84" width="150" height="74" rx="10" fill="#e8f0fe" stroke="#2563eb"/>
+    <text x="687" y="110" font-weight="700">3. Normalize</text>
+    <text x="687" y="132">weights sum to 1</text>
+
+    <!-- decision -->
+    <polygon points="880,72 960,121 880,170 800,121" fill="#fff7ed" stroke="#c2410c"/>
+    <text x="880" y="117" font-weight="700">ESS &lt; N_T ?</text>
+    <text x="880" y="135" font-size="11">(often M/2)</text>
+
+    <!-- bottom row -->
+    <rect x="800" y="206" width="160" height="70" rx="10" fill="#fef2f2" stroke="#dc2626"/>
+    <text x="880" y="232" font-weight="700">4. Resample</text>
+    <text x="880" y="252" font-size="12">copy high w, drop low w;</text>
+    <text x="880" y="267" font-size="12">reset w = 1/M</text>
+
+    <rect x="500" y="206" width="200" height="70" rx="10" fill="#ecfdf5" stroke="#15803d"/>
+    <text x="600" y="232" font-weight="700">5. Estimate</text>
+    <text x="600" y="254">ẑₖ = Σₘ wₖ⁽ᵐ⁾ zₖ⁽ᵐ⁾</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#pa)">
+    <line x1="190" y1="121" x2="229" y2="121"/>
+    <line x1="382" y1="121" x2="419" y2="121"/>
+    <line x1="572" y1="121" x2="609" y2="121"/>
+    <line x1="762" y1="121" x2="797" y2="121"/>
+    <line x1="307" y1="54" x2="307" y2="81"/>
+    <line x1="497" y1="54" x2="497" y2="81"/>
+    <line x1="880" y1="170" x2="880" y2="203"/>
+    <line x1="800" y1="241" x2="703" y2="241"/>
+    <path d="M 830,152 C 780,190 760,200 703,222"/>
+    <path d="M 500,241 L 307,241 L 307,161"/>
+  </g>
+  <g font-size="12" fill="#334155">
+    <text x="892" y="193">yes</text>
+    <text x="744" y="178">no</text>
+    <text x="400" y="232">next step, k ← k + 1</text>
+  </g>
+</svg>

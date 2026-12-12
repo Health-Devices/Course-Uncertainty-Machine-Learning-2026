@@ -63,6 +63,7 @@ show(fig, height=500)
 A wrong $\boldsymbol\mu_0$ is also forgotten. Two filters that differ only in $\mu_0$ see the same data and have the same gains, so their difference obeys $e_t=(1-K_t)F_t\,e_{t-1}$ and shrinks **geometrically**:
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 m_a, *_ = kf_1d(y0, q0, r0, mu0=0.0, var0=1.0)
 m_b, *_ = kf_1d(y0, q0, r0, mu0=100.0, var0=1.0)
 diff = np.abs(m_b - m_a)
@@ -77,6 +78,7 @@ Both effects are **transients**, provided that the model is right and $K_\infty>
 $\mathbf R_t$ should describe the real sensor noise. If you choose it **too small**, $K\approx1$ and the estimate copies the measurement noise. **Too large**, and $K\approx0$: the estimate is smooth but lags. Here a long random walk with true $r=1$ is filtered with different assumed values of $r$:
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 rng = np.random.default_rng(3)
 T, q_true, r_true = 5000, 0.05, 1.0
 z = np.cumsum(rng.normal(0, np.sqrt(q_true), T))
@@ -110,6 +112,7 @@ $$
 $$
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 def run_cv_filter(y, q_a, r, dt=1.0, mu0=(0.0, 0.0), Sigma0=None):
     """Constant-velocity Kalman filter; returns means, covariances, innovations, S."""
     F = np.array([[1, dt], [0, 1]])
@@ -190,6 +193,7 @@ How to interpret it:
 **No true state is needed**: we compare each measurement with its prediction *before* the update. Here is the NIS of the manoeuvring-target filter, tuned ($q_a=0.05$) and assuming a perfect model ($q_a=0$):
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 for q_a in [0.05, 0.0]:
     _, _, e, S = run_cv_filter(y_m, q_a, r_m)
     nis = e**2 / S

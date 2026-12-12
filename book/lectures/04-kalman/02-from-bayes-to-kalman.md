@@ -177,9 +177,10 @@ $$
 
 ## Computational example: the filter in a few lines of NumPy
 
-The algorithm translates almost line by line into code. These two functions are used in the rest of the lecture.
+The algorithm translates almost line by line into code: click **Show code cell source** below to see the two functions, which are used in the rest of the lecture.
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 def kf_predict(mu, Sigma, F, Q, b=None):
     """Time update: push the Gaussian N(mu, Sigma) through z' = F z + b + q."""
     mu_pred = F @ mu + (0 if b is None else b)
@@ -200,6 +201,7 @@ def kf_update(mu_pred, Sigma_pred, y, H, R, d=None):
 A quick sanity check: one step for an object with position and velocity, where only the position is measured.
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 F = np.array([[1.0, 1.0],
               [0.0, 1.0]])          # constant velocity, dt = 1
 H = np.array([[1.0, 0.0]])          # we measure position only
@@ -223,6 +225,7 @@ The gain has a **non-zero velocity component** even though velocity was not meas
 Corollary 1 gives a second route to the update, in which **precisions (inverse covariances) add**. We can check numerically that both routes agree.
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 Sigma_info = np.linalg.inv(np.linalg.inv(Sigma_p) + H.T @ np.linalg.inv(R) @ H)
 mu_info = Sigma_info @ (np.linalg.inv(Sigma_p) @ mu_p + H.T @ np.linalg.inv(R) @ np.array([1.6]))
 

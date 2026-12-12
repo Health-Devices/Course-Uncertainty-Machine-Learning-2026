@@ -9,9 +9,11 @@ Engineering systems change over time and are observed through noisy sensors. Sta
 - Implement a bootstrap particle filter and understand its failure modes
 :::
 
-## Read the Kalman filter chapters
+## Read the chapters
 
-The Kalman filter lecture is written up as a sequence of short chapters, with worked computations, interactive figures and problems:
+The Kalman filter and particle filter lectures are written up as short chapters, with worked computations, interactive figures and problems.
+
+**Kalman filter**
 
 1. [The filtering problem and the Bayesian filter](../lectures/04-kalman/01-bayesian-filtering.md)
 1. [From the Bayesian filter to the Kalman filter](../lectures/04-kalman/02-from-bayes-to-kalman.md)
@@ -21,6 +23,15 @@ The Kalman filter lecture is written up as a sequence of short chapters, with wo
 1. [Tuning and failure modes](../lectures/04-kalman/06-tuning-failure-modes.md)
 1. [2-D tracking, properties and extensions](../lectures/04-kalman/07-tracking-and-extensions.md)
 1. [Exercises: Kalman filtering](../lectures/04-kalman/08-exercises.md)
+
+**Particle filters**
+
+1. [Particle filters: Monte Carlo and importance sampling](../lectures/04-particle/01-monte-carlo-importance-sampling.md)
+1. [Sequential importance sampling and the bootstrap filter](../lectures/04-particle/02-sequential-importance-sampling.md)
+1. [Resampling, degeneracy and the effective sample size](../lectures/04-particle/03-resampling-degeneracy.md)
+1. [Example: bearings-only tracking](../lectures/04-particle/04-bearings-only-tracking.md)
+1. [Better proposals, strengths and limits](../lectures/04-particle/05-proposals-and-summary.md)
+1. [Exercises: particle filtering](../lectures/04-particle/06-exercises.md)
 
 All slides and notebooks for the lecture are below.
 

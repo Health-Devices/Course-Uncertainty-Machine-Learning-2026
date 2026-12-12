@@ -29,6 +29,12 @@ parts:
           - file: book/lectures/04-kalman/06-tuning-failure-modes
           - file: book/lectures/04-kalman/07-tracking-and-extensions
           - file: book/lectures/04-kalman/08-exercises
+          - file: book/lectures/04-particle/01-monte-carlo-importance-sampling
+          - file: book/lectures/04-particle/02-sequential-importance-sampling
+          - file: book/lectures/04-particle/03-resampling-degeneracy
+          - file: book/lectures/04-particle/04-bearings-only-tracking
+          - file: book/lectures/04-particle/05-proposals-and-summary
+          - file: book/lectures/04-particle/06-exercises
 
   - caption: "Part III · Deep probabilistic models"
     chapters:

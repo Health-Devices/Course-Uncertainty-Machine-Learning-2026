@@ -180,6 +180,7 @@ $$
 Let us check this on the covariance after three predictions from the figure above:
 
 ```{code-cell} ipython3
+:tags: [hide-input]
 P = stages[4][1]                                  # after three predictions
 Spp, Spv, Svv = P[0, 0], P[0, 1], P[1, 1]
 K_p, K_v = Spp / (Spp + R), Spv / (Spp + R)
