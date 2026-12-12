@@ -6,6 +6,11 @@ A sensor reading, a model's prediction and a control decision are only as useful
 
 Each topic has lecture slides, notebooks that open in Google Colab with one click, and suggested reading. Lectures are being written up as book chapters with worked computations, interactive figures and exercises, starting with topic 4: [state space models](book/lectures/04-ssm/index.md), [the Kalman filter](book/lectures/04-kalman/index.md) and [particle filters](book/lectures/04-particle/index.md).
 
+:::{admonition} All the slides in one PDF
+:class: tip
+[Download all lecture slides](book/downloads/UncertaintyInMachineLearningAllSlides.pdf) as a single PDF (860 pages, 18 MB). It opens with a clickable table of contents, and the PDF bookmarks take you to each topic and lecture.
+:::
+
 ```{image} book/images/learning-path.svg
 :alt: Course learning path. Part I Foundations, chapters 1 to 3. Part II Inference over time, chapter 4. Part III Deep probabilistic models, chapters 5 and 6. Part IV Trust and decisions, chapters 7 to 9. Then the course review.
 :width: 100%
