@@ -8,7 +8,7 @@ Each topic has lecture slides, notebooks that open in Google Colab with one clic
 
 :::{admonition} All the slides in one PDF
 :class: tip
-[Download all lecture slides](book/downloads/UncertaintyInMachineLearningAllSlides.pdf) as a single PDF (860 pages, 18 MB). It opens with a clickable table of contents, and the PDF bookmarks take you to each topic and lecture.
+[Download all lecture slides](book/downloads/UncertaintyInMachineLearningAllSlides.pdf) as a single PDF (885 pages, 18 MB). It opens with a clickable table of contents, and the PDF bookmarks take you to each topic and lecture.
 :::
 
 ```{image} book/images/learning-path.svg
