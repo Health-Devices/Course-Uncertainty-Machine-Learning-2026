@@ -1,0 +1,43 @@
+# Table of contents for the course website.
+# Each lecture has an overview page (slides, Colab notebooks, reading).
+# Lectures that have been written up as a book list their chapters under "sections".
+# Learn more: https://jupyterbook.org/en/stable/structure/toc.html
+
+format: jb-book
+root: index
+
+parts:
+  - caption: Getting started
+    chapters:
+      - file: book/how-to-use
+
+  - caption: "Part I · Foundations"
+    chapters:
+      - file: book/chapters/01-probabilistic-reasoning
+      - file: book/chapters/02-gaussian-models-regression
+      - file: book/chapters/03-logistic-regression-mcmc
+
+  - caption: "Part II · Inference over time"
+    chapters:
+      - file: book/chapters/04-kalman-particle-filters
+        sections:
+          - file: book/lectures/04-kalman/01-bayesian-filtering
+          - file: book/lectures/04-kalman/02-from-bayes-to-kalman
+          - file: book/lectures/04-kalman/03-kalman-1d
+          - file: book/lectures/04-kalman/04-covariance
+          - file: book/lectures/04-kalman/05-kalman-gain
+          - file: book/lectures/04-kalman/06-tuning-failure-modes
+          - file: book/lectures/04-kalman/07-tracking-and-extensions
+          - file: book/lectures/04-kalman/08-exercises
+
+  - caption: "Part III · Deep probabilistic models"
+    chapters:
+      - file: book/chapters/05-variational-inference
+      - file: book/chapters/06-vae-bnn
+
+  - caption: "Part IV · Trust and decisions"
+    chapters:
+      - file: book/chapters/07-calibration-conformal
+      - file: book/chapters/08-sensor-fusion
+      - file: book/chapters/09-decision-making
+      - file: book/chapters/10-review

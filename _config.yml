@@ -1,0 +1,69 @@
+# Jupyter Book configuration for the course website.
+# Build locally with:  bash build_book.sh
+# Docs: https://jupyterbook.org/en/stable/customize/config.html
+
+title: "Uncertainty-Aware Machine Learning for Engineers"
+author: "Miodrag Bolic, University of Ottawa"
+copyright: "2026"
+logo: ""
+
+# Chapter pages (MyST markdown with code cells) are run when the site is
+# built, so their figures and sliders are always up to date. Results are
+# cached, so unchanged pages are not re-run. The lecture notebooks in the
+# Lec* folders are not part of the site; they are linked to Google Colab.
+execute:
+  execute_notebooks: cache
+  timeout: 600
+  exclude_patterns:
+    - "Lec*/*.ipynb"
+
+# Build only the pages listed in _toc.yml.
+only_build_toc_files: true
+
+exclude_patterns:
+  - _build
+  - README.md
+  - "**/.ipynb_checkpoints"
+
+repository:
+  url: https://github.com/Health-Devices/Course-Uncertainty-Machine-Learning-2026
+  branch: master
+  path_to_book: ""
+
+
+html:
+  use_repository_button: true
+  use_issues_button: true
+  use_edit_page_button: false
+  use_download_button: true
+  home_page_in_navbar: true
+  extra_footer: |
+    <p>ELG 5218 / CSI 5218 / EACJ 5600 · University of Ottawa ·
+    <a href="mailto:mbolic@site.uottawa.ca">Contact the instructor</a></p>
+
+parse:
+  myst_enable_extensions:
+    - colon_fence
+    - dollarmath
+    - linkify
+    - substitution
+
+sphinx:
+  config:
+    html_show_copyright: true
+    suppress_warnings: ["myst.header"]
+    # UNLISTED SITE: asks search engines not to index any page.
+    # Remove these three lines at launch so the course can be found.
+    myst_html_meta:
+      robots: "noindex, nofollow"
+    html_static_path: ["book/_static"]
+    html_css_files: ["custom.css"]
+    # Plotly is loaded once per page for the interactive figures
+    # (build_book.sh copies plotly.min.js into book/_static).
+    html_js_files: ["plotly.min.js"]
+    mathjax3_config:
+      tex:
+        macros:
+          bm: ["\\boldsymbol{#1}", 1]
+          E: "\\mathbb{E}"
+          Cov: "\\operatorname{Cov}"

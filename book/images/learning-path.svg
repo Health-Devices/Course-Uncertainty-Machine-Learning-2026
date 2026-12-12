@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="1000" height="290" role="img" aria-labelledby="lp-title lp-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="lp-title">Course learning path</title>
+  <desc id="lp-desc">Four parts in order: Foundations (chapters 1 to 3), Inference over time (chapter 4), Deep probabilistic models (chapters 5 and 6), Trust and decisions (chapters 7 to 9), then the course review.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="290" rx="14" fill="#f8fafc"/>
+
+  <!-- Part I -->
+  <g transform="translate(18,22)">
+    <rect width="220" height="168" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.5"/>
+    <rect width="220" height="6" rx="3" fill="#2563eb"/>
+    <text x="16" y="30" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#1d4ed8">PART I</text>
+    <text x="16" y="52" font-size="17" font-weight="700" fill="#0f172a">Foundations</text>
+    <text x="16" y="84" font-size="13" fill="#1e293b"><tspan font-weight="700">1</tspan>  Probabilistic reasoning</text>
+    <text x="16" y="108" font-size="13" fill="#1e293b"><tspan font-weight="700">2</tspan>  Gaussians &amp; regression</text>
+    <text x="16" y="132" font-size="13" fill="#1e293b"><tspan font-weight="700">3</tspan>  Logistic regression &amp; MCMC</text>
+  </g>
+
+  <!-- Part II -->
+  <g transform="translate(266,22)">
+    <rect width="220" height="168" rx="10" fill="#e6f4ea" stroke="#15803d" stroke-width="1.5"/>
+    <rect width="220" height="6" rx="3" fill="#15803d"/>
+    <text x="16" y="30" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#15803d">PART II</text>
+    <text x="16" y="52" font-size="17" font-weight="700" fill="#0f172a">Inference over time</text>
+    <text x="16" y="84" font-size="13" fill="#1e293b"><tspan font-weight="700">4</tspan>  State space models</text>
+    <text x="30" y="108" font-size="13" fill="#1e293b">Kalman filters</text>
+    <text x="30" y="132" font-size="13" fill="#1e293b">Particle filters</text>
+  </g>
+
+  <!-- Part III -->
+  <g transform="translate(514,22)">
+    <rect width="220" height="168" rx="10" fill="#fef3e0" stroke="#c2410c" stroke-width="1.5"/>
+    <rect width="220" height="6" rx="3" fill="#c2410c"/>
+    <text x="16" y="30" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#c2410c">PART III</text>
+    <text x="16" y="52" font-size="15.5" font-weight="700" fill="#0f172a">Deep probabilistic models</text>
+    <text x="16" y="84" font-size="13" fill="#1e293b"><tspan font-weight="700">5</tspan>  Variational inference</text>
+    <text x="16" y="108" font-size="13" fill="#1e293b"><tspan font-weight="700">6</tspan>  VAEs &amp; Bayesian neural nets</text>
+  </g>
+
+  <!-- Part IV -->
+  <g transform="translate(762,22)">
+    <rect width="220" height="168" rx="10" fill="#f3e8fd" stroke="#7e22ce" stroke-width="1.5"/>
+    <rect width="220" height="6" rx="3" fill="#7e22ce"/>
+    <text x="16" y="30" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#7e22ce">PART IV</text>
+    <text x="16" y="52" font-size="17" font-weight="700" fill="#0f172a">Trust &amp; decisions</text>
+    <text x="16" y="84" font-size="13" fill="#1e293b"><tspan font-weight="700">7</tspan>  Calibration &amp; conformal</text>
+    <text x="16" y="108" font-size="13" fill="#1e293b"><tspan font-weight="700">8</tspan>  Sensor fusion</text>
+    <text x="16" y="132" font-size="13" fill="#1e293b"><tspan font-weight="700">9</tspan>  Decision making</text>
+  </g>
+
+  <!-- arrows between parts -->
+  <line x1="240" y1="106" x2="263" y2="106" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="488" y1="106" x2="511" y2="106" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="736" y1="106" x2="759" y2="106" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- review and optional topics -->
+  <g transform="translate(18,212)">
+    <rect width="964" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="16" y="24" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#475569">WRAP-UP</text>
+    <text x="16" y="44" font-size="13" fill="#1e293b"><tspan font-weight="700">10</tspan>  Course review and revision problems</text>
+  </g>
+</svg>
