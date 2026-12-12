@@ -54,7 +54,7 @@ The bootstrap filter needs only two ingredients:
 
 Normalize, estimate with the weighted mean, and resample (systematically) when the effective sample size drops below $M/2$.
 
-We use $\Delta t = 1$, $\sigma_a = 0.001$, $\sigma_v = 0.005$ rad and 30 time steps, as in the original paper, but with a target that **crosses** the field of view: it starts at $(-0.5,\ 0.6)$ and moves to the right at about 0.03 units per step. The filter starts from a vague prior, $s_x \sim \mathcal N(-0.3, 0.4^2)$, $V_x \sim \mathcal N(0.03, 0.015^2)$, $s_y \sim \mathcal N(0.6, 0.3^2)$, $V_y \sim \mathcal N(0, 0.015^2)$, and uses $M = 5000$ particles.
+We keep the noise levels of the original paper ($\Delta t = 1$, $\sigma_a = 0.001$, $\sigma_v = 0.005$ rad) but run 30 time steps with a target that **crosses** the field of view: it starts at $(-0.5,\ 0.6)$ and moves to the right at about 0.03 units per step. The filter starts from a vague prior, $s_x \sim \mathcal N(-0.3, 0.4^2)$, $V_x \sim \mathcal N(0.03, 0.015^2)$, $s_y \sim \mathcal N(0.6, 0.3^2)$, $V_y \sim \mathcal N(0, 0.015^2)$, and uses $M = 5000$ particles.
 
 ```{code-cell} ipython3
 :tags: [hide-input]
