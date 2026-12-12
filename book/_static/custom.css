@@ -12,3 +12,10 @@ table img[alt="Open In Colab"] {
   max-width: none;
   vertical-align: middle;
 }
+
+/* Licence notice in the footer of every page */
+.licence-footer {
+  font-size: 0.85em;
+  line-height: 1.5;
+  margin-top: 0.6em;
+}

@@ -10,6 +10,7 @@ parts:
   - caption: Getting started
     chapters:
       - file: book/how-to-use
+      - file: book/license
 
   - caption: "Part I · Foundations"
     chapters:
