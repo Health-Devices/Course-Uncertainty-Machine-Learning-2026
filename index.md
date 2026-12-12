@@ -45,6 +45,8 @@ Graduate students and practising engineers who know basic probability, linear al
 
 This material comes from the graduate course *Uncertainty Evaluation in Engineering Measurements and Machine Learning* (ELG 5218 / CSI 5218 / EACJ 5600) at the University of Ottawa, taught by [Miodrag Bolic](https://www.site.uottawa.ca/~mbolic). The [course syllabus](Syllabus2.pdf) gives the schedule and assessment for the 2026 offering.
 
+The course material is open: text, slides and figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and code under the MIT License, so you can reuse and adapt it with attribution. See [License and reuse](book/license.md).
+
 Found a mistake or have a suggestion? [Open an issue](https://github.com/Health-Devices/Course-Uncertainty-Machine-Learning-2026/issues) on GitHub or [email the instructor](mailto:mbolic@site.uottawa.ca).
 
 ### How to cite

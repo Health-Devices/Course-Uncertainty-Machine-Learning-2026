@@ -4,7 +4,7 @@
 
 title: "Uncertainty-Aware Machine Learning for Engineers"
 author: "Miodrag Bolic, University of Ottawa"
-copyright: "2026"
+copyright: "2026 Miodrag Bolic"
 logo: ""
 
 # Chapter pages (MyST markdown with code cells) are run when the site is
@@ -40,6 +40,13 @@ html:
   extra_footer: |
     <p>ELG 5218 / CSI 5218 / EACJ 5600 · University of Ottawa ·
     <a href="mailto:mbolic@site.uottawa.ca">Contact the instructor</a></p>
+    <p class="licence-footer">
+    Text, slides and figures are licensed under
+    <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;
+    code is licensed under the
+    <a href="https://opensource.org/license/mit">MIT License</a>.
+    Material from other sources keeps its own licence where marked.
+    See <a href="https://health-devices.github.io/Course-Uncertainty-Machine-Learning-2026/book/license.html">License and reuse</a>.</p>
 
 parse:
   myst_enable_extensions:
