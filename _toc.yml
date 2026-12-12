@@ -21,20 +21,32 @@ parts:
     chapters:
       - file: book/chapters/04-kalman-particle-filters
         sections:
-          - file: book/lectures/04-kalman/01-bayesian-filtering
-          - file: book/lectures/04-kalman/02-from-bayes-to-kalman
-          - file: book/lectures/04-kalman/03-kalman-1d
-          - file: book/lectures/04-kalman/04-covariance
-          - file: book/lectures/04-kalman/05-kalman-gain
-          - file: book/lectures/04-kalman/06-tuning-failure-modes
-          - file: book/lectures/04-kalman/07-tracking-and-extensions
-          - file: book/lectures/04-kalman/08-exercises
-          - file: book/lectures/04-particle/01-monte-carlo-importance-sampling
-          - file: book/lectures/04-particle/02-sequential-importance-sampling
-          - file: book/lectures/04-particle/03-resampling-degeneracy
-          - file: book/lectures/04-particle/04-bearings-only-tracking
-          - file: book/lectures/04-particle/05-proposals-and-summary
-          - file: book/lectures/04-particle/06-exercises
+          - file: book/lectures/04-ssm/index
+            sections:
+              - file: book/lectures/04-ssm/01-why-state-space-models
+              - file: book/lectures/04-ssm/02-linear-gaussian-ssm
+              - file: book/lectures/04-ssm/03-discretization
+              - file: book/lectures/04-ssm/04-latent-variables
+              - file: book/lectures/04-ssm/05-applications-summary
+              - file: book/lectures/04-ssm/06-exercises
+          - file: book/lectures/04-kalman/index
+            sections:
+              - file: book/lectures/04-kalman/01-bayesian-filtering
+              - file: book/lectures/04-kalman/02-from-bayes-to-kalman
+              - file: book/lectures/04-kalman/03-kalman-1d
+              - file: book/lectures/04-kalman/04-covariance
+              - file: book/lectures/04-kalman/05-kalman-gain
+              - file: book/lectures/04-kalman/06-tuning-failure-modes
+              - file: book/lectures/04-kalman/07-tracking-and-extensions
+              - file: book/lectures/04-kalman/08-exercises
+          - file: book/lectures/04-particle/index
+            sections:
+              - file: book/lectures/04-particle/01-monte-carlo-importance-sampling
+              - file: book/lectures/04-particle/02-sequential-importance-sampling
+              - file: book/lectures/04-particle/03-resampling-degeneracy
+              - file: book/lectures/04-particle/04-bearings-only-tracking
+              - file: book/lectures/04-particle/05-proposals-and-summary
+              - file: book/lectures/04-particle/06-exercises
 
   - caption: "Part III · Deep probabilistic models"
     chapters:

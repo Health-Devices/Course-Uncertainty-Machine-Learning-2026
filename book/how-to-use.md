@@ -4,7 +4,7 @@
 
 The topics build on each other. Part I sets up the Bayesian language used everywhere else, so start there even if some of it is familiar.
 
-Each topic page has the lecture slides (open them in your browser, or expand a *Preview* panel to page through them), the notebooks, and suggested reading. Lectures that have been written up as **book chapters** (so far: [the Kalman filter](lectures/04-kalman/01-bayesian-filtering.md) and [particle filters](lectures/04-particle/01-monte-carlo-importance-sampling.md)) also have:
+Each topic page has the lecture slides (open them in your browser, or expand a *Preview* panel to page through them), the notebooks, and suggested reading. Lectures that have been written up as **book chapters** (so far: [state space models](lectures/04-ssm/index.md), [the Kalman filter](lectures/04-kalman/index.md) and [particle filters](lectures/04-particle/index.md)) also have:
 
 - the slide material as readable text, with derivations in fold-out boxes;
 - **computational examples**: short code cells whose results are shown on the page;

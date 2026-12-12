@@ -59,7 +59,7 @@ It guided the Apollo lunar missions in the 1960s and is still inside GPS receive
 
 ## The probabilistic state space model
 
-The Kalman filter assumes a linear-Gaussian **state space model**:
+The Kalman filter assumes the linear-Gaussian **state space model** introduced in [the previous part](../04-ssm/02-linear-gaussian-ssm.md). As a reminder:
 
 $$
 \textbf{dynamics:}\qquad \mathbf z_t = \mathbf F_t \mathbf z_{t-1} + \mathbf B_t \mathbf u_t + \mathbf b_t + \mathbf q_t, \qquad \mathbf q_t \sim \mathcal N(\mathbf 0, \mathbf Q_t)

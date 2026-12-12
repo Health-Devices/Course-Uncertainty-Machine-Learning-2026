@@ -9,7 +9,7 @@ kernelspec:
   name: python3
 ---
 
-# Particle filters: Monte Carlo and importance sampling
+# Monte Carlo and importance sampling
 
 ```{code-cell} ipython3
 :tags: [remove-cell]

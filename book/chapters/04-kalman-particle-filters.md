@@ -4,16 +4,26 @@ Engineering systems change over time and are observed through noisy sensors. Sta
 
 :::{admonition} After this chapter you should be able to
 :class: tip
-- Write a dynamic system as a state space model
+- Write a time series or a physical system as a discrete-time state space model
+- Discretize a continuous-time model and check the result for stability
 - Derive and implement the Kalman filter predict and update steps
 - Implement a bootstrap particle filter and understand its failure modes
 :::
 
 ## Read the chapters
 
-The Kalman filter and particle filter lectures are written up as short chapters, with worked computations, interactive figures and problems.
+This topic is written up as a book in three parts, with worked computations, interactive figures and problems.
 
-**Kalman filter**
+**[4.1 State space models](../lectures/04-ssm/index.md)**
+
+1. [Why state space models?](../lectures/04-ssm/01-why-state-space-models.md)
+1. [The linear-Gaussian state space model](../lectures/04-ssm/02-linear-gaussian-ssm.md)
+1. [From continuous to discrete time](../lectures/04-ssm/03-discretization.md)
+1. [Latent variables and the probabilistic view](../lectures/04-ssm/04-latent-variables.md)
+1. [Applications and summary](../lectures/04-ssm/05-applications-summary.md)
+1. [Exercises: state space models](../lectures/04-ssm/06-exercises.md)
+
+**[4.2 The Kalman filter](../lectures/04-kalman/index.md)**
 
 1. [The filtering problem and the Bayesian filter](../lectures/04-kalman/01-bayesian-filtering.md)
 1. [From the Bayesian filter to the Kalman filter](../lectures/04-kalman/02-from-bayes-to-kalman.md)
@@ -24,9 +34,9 @@ The Kalman filter and particle filter lectures are written up as short chapters,
 1. [2-D tracking, properties and extensions](../lectures/04-kalman/07-tracking-and-extensions.md)
 1. [Exercises: Kalman filtering](../lectures/04-kalman/08-exercises.md)
 
-**Particle filters**
+**[4.3 Particle filters](../lectures/04-particle/index.md)**
 
-1. [Particle filters: Monte Carlo and importance sampling](../lectures/04-particle/01-monte-carlo-importance-sampling.md)
+1. [Monte Carlo and importance sampling](../lectures/04-particle/01-monte-carlo-importance-sampling.md)
 1. [Sequential importance sampling and the bootstrap filter](../lectures/04-particle/02-sequential-importance-sampling.md)
 1. [Resampling, degeneracy and the effective sample size](../lectures/04-particle/03-resampling-degeneracy.md)
 1. [Example: bearings-only tracking](../lectures/04-particle/04-bearings-only-tracking.md)
