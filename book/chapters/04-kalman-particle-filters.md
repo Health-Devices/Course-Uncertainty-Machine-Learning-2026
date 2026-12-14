@@ -32,7 +32,7 @@ This topic is written up as a book in three parts, with worked computations, int
 1. [Understanding the Kalman gain](../lectures/04-kalman/05-kalman-gain.md)
 1. [Tuning and failure modes](../lectures/04-kalman/06-tuning-failure-modes.md)
 1. [2-D tracking, properties and extensions](../lectures/04-kalman/07-tracking-and-extensions.md)
-1. [Exercises: Kalman filtering](../lectures/04-kalman/08-exercises.md)
+1. [Review and practice: Kalman filtering](../lectures/04-kalman/08-exercises.md)
 
 **[4.3 Particle filters](../lectures/04-particle/index.md)**
 

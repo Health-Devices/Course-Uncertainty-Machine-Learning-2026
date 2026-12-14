@@ -73,6 +73,29 @@ for t in [1, 5, 10, 20, 40]:
 
 Both effects are **transients**, provided that the model is right and $K_\infty>0$.
 
+:::::{container} mcq
+You have no idea where the target starts. Which initialization is safest?
+
+::::{container} mcq-option
+$\boldsymbol\mu_0 = \mathbf 0$ with a small $\boldsymbol\Sigma_0$, so the filter starts stable
+:::{container} mcq-why
+A small $\boldsymbol\Sigma_0$ says "I am sure the target is at $\mathbf 0$". The first gains are then tiny, and the filter takes a long time to move away from a wrong guess.
+:::
+::::
+::::{container} mcq-option correct
+Any reasonable $\boldsymbol\mu_0$ with a large $\boldsymbol\Sigma_0$
+:::{container} mcq-why
+Right. A large $\boldsymbol\Sigma_0$ makes the first gain close to 1, so the first measurement replaces the guess. The cost is a noisy first estimate, which the following steps quickly average out.
+:::
+::::
+::::{container} mcq-option
+$\boldsymbol\Sigma_0 = \mathbf 0$, so that the filter does not add uncertainty of its own
+:::{container} mcq-why
+With $\boldsymbol\Sigma_0 = \mathbf 0$ (and small $\mathbf Q$) the gain starts at zero, and the filter would ignore the first measurements entirely.
+:::
+::::
+:::::
+
 ## Choosing $\mathbf R_t$
 
 $\mathbf R_t$ should describe the real sensor noise. If you choose it **too small**, $K\approx1$ and the estimate copies the measurement noise. **Too large**, and $K\approx0$: the estimate is smooth but lags. Here a long random walk with true $r=1$ is filtered with different assumed values of $r$:
@@ -99,6 +122,58 @@ fig.update_xaxes(type="log", title="r assumed by the filter")
 fig.update_yaxes(title="RMSE")
 fig.update_layout(title="The true measurement noise gives the lowest error", showlegend=False)
 show(fig, height=400)
+```
+
+:::::{container} mcq
+A filter's estimate jumps around almost as much as the raw measurements. Which mistake is most likely?
+
+::::{container} mcq-option correct
+$\mathbf R$ is set too small.
+:::{container} mcq-why
+Right. A too-small $\mathbf R$ makes the filter trust each measurement, so $K \approx 1$ and the estimate copies the measurement noise. (A too-large $\mathbf Q$ has the same effect, since only the ratio matters.)
+:::
+::::
+::::{container} mcq-option
+$\mathbf R$ is set too large.
+:::{container} mcq-why
+A too-large $\mathbf R$ gives a small gain and a smooth, lagging estimate — the opposite symptom.
+:::
+::::
+::::{container} mcq-option
+$\boldsymbol\Sigma_0$ is set too large.
+:::{container} mcq-why
+A large $\boldsymbol\Sigma_0$ only affects the first few steps. A jittery estimate *throughout* points to the steady-state gain, which $\boldsymbol\Sigma_0$ does not change.
+:::
+::::
+:::::
+
+:::{admonition} Worked example: a detector that reports the wrong noise (final revision problem)
+:class: note
+A sensor's true noise variance is $R = 4$, but its data sheet reports $R = 0.25$, and the filter uses the reported value. The predicted variance is $P_{t|t-1} = 3$.
+
+1. Compute the gain with the true and with the reported $R$.
+2. What posterior variance does each filter report? What is the actual error variance of the second filter's estimate?
+:::
+
+:::{dropdown} Solution
+1. True $R$: $K = 3/(3+4) = 0.429$. Reported $R$: $K = 3/(3+0.25) = 0.923$. The misinformed filter follows the measurement almost completely.
+2. The correct filter reports $(1-K)P = 1.71$, and that is its real error variance. The misinformed filter reports $(1-0.923)\times 3 = 0.23$, but its estimate actually has error variance
+
+   $$
+   (1-K)^2 P + K^2 R_{\text{true}} = 0.077^2 \times 3 + 0.923^2 \times 4 \approx 3.43 .
+   $$
+
+   It is twice as wrong as the correct filter **and** claims to be about 15 times more certain. Overconfidence hurts twice: worse estimates, and error bars that hide it. The NIS below would expose it, because innovations would be much larger than $\mathbf S_t$ predicts.
+:::
+
+```{code-cell} ipython3
+:tags: [hide-cell]
+# Check: reported vs actual error variance (any gain K: (1-K)^2 P + K^2 R_true)
+P, R_true = 3.0, 4.0
+for R_used in (4.0, 0.25):
+    K = P / (P + R_used)
+    print(f"R used {R_used:4}: K = {K:.3f}, reported variance {(1 - K) * P:.3f}, "
+          f"actual variance {(1 - K)**2 * P + K**2 * R_true:.3f}")
 ```
 
 ## Choosing $\mathbf Q_t$: a manoeuvring target
@@ -165,6 +240,29 @@ show(fig, height=520)
 - **$\mathbf Q_t$ too large:** it reacts instantly to the turn but is noisy everywhere else.
 - $\mathbf Q_t$ and $\mathbf R_t$ act only through $\mathbf K_t$. Together they set the filter's **bandwidth**: responsiveness versus noise suppression.
 
+:::::{container} mcq
+A car tracker works well on the motorway but falls behind every time the car takes an exit ramp. What would you change first?
+
+::::{container} mcq-option
+Decrease $\mathbf R$
+:::{container} mcq-why
+That would also raise the gain, but $\mathbf R$ describes the sensor, which has not changed. The problem is the motion model.
+:::
+::::
+::::{container} mcq-option correct
+Increase $\mathbf Q$ (the acceleration noise $q_a$)
+:::{container} mcq-why
+Right. Lagging after a manoeuvre means that the model does not allow the velocity to change fast enough. A larger $\mathbf Q$ tells the filter that such changes are possible.
+:::
+::::
+::::{container} mcq-option
+Increase $\boldsymbol\Sigma_0$
+:::{container} mcq-why
+$\boldsymbol\Sigma_0$ helps only at the start. Each exit ramp happens later, when the filter is in steady state.
+:::
+::::
+:::::
+
 ## Checking a filter without ground truth: the NIS
 
 In practice the true state is unknown, so RMSE cannot be computed. What we *can* check is whether each measurement is farther from its prediction than the filter's own uncertainty suggests. Before each update we know the innovation and its predicted covariance,
@@ -189,6 +287,31 @@ How to interpret it:
 - Under a correct linear-Gaussian model with consistent initialization, $\epsilon_t\sim\chi^2_{n_y}$ and $\E[\epsilon_t]=n_y$, where $n_y$ is the number of measurement components.
 - For $n_y=1$, about 95% of values should satisfy $\epsilon_t\le3.84$, equivalently $|\tilde y_t|\le1.96\sqrt{S_t}$. Occasional exceedances are expected.
 - Over many steps, an average $\bar\epsilon\gg n_y$ suggests underestimated uncertainty, bias or model mismatch; $\bar\epsilon\ll n_y$ suggests overestimated uncertainty.
+
+The NIS turns the filter into a self-checking loop:
+
+```{image} ../../images/kf-nis-check.svg
+:alt: Diagram of the NIS consistency check. The innovation and its covariance S give the NIS. Its average over a window is compared with the chi-squared distribution. If it is consistent, keep the tuning; if too large, increase Q or R or fix the model; if too small, decrease Q or R.
+:class: diagram
+:width: 100%
+```
+
+:::{admonition} Worked example: NIS for a 2-D measurement
+:class: note
+A radar measures range and bearing (after scaling). The innovation is $\tilde{\mathbf y}_t = [2,\ 1]^\top$ and its predicted covariance is $\mathbf S_t = \operatorname{diag}(4,\ 1)$. Compute the NIS. Is this measurement unusual at the 95% level?
+:::
+
+:::{dropdown} Solution
+$\epsilon_t = \tilde{\mathbf y}_t^\top\mathbf S_t^{-1}\tilde{\mathbf y}_t = 2^2/4 + 1^2/1 = 2$. Each component is one predicted standard deviation from zero. With $n_y = 2$ the reference is $\chi^2_2$, whose mean is 2 and whose 95% point is $5.99$. This measurement is perfectly ordinary. (Using the 1-D threshold 3.84 for a 2-D measurement is a common mistake: the threshold grows with $n_y$.)
+:::
+
+```{code-cell} ipython3
+:tags: [hide-cell]
+# Check
+from scipy.stats import chi2
+e = np.array([2.0, 1.0]); S = np.diag([4.0, 1.0])
+print(f"NIS = {e @ np.linalg.solve(S, e):.2f};  95% threshold for n_y = 2: {chi2.ppf(0.95, 2):.2f}")
+```
 
 **No true state is needed**: we compare each measurement with its prediction *before* the update. Here is the NIS of the manoeuvring-target filter, tuned ($q_a=0.05$) and assuming a perfect model ($q_a=0$):
 
@@ -226,3 +349,49 @@ show(fig, height=640)
 With $\mathbf Q_t=\mathbf 0$ the filter believes its model is perfect. Then $\boldsymbol\Sigma_{t|t}\to\mathbf 0$ and $\mathbf K_t\to\mathbf 0$, so after the manoeuvre it is **confidently wrong**: a thin uncertainty band, far from the truth. This is called **filter divergence**.
 
 Under a correct model the innovations are white, $\tilde{\mathbf y}_t\sim\mathcal N(\mathbf 0,\mathbf S_t)$, and about 5% of NIS values lie above the 95% line. The diverging filter exceeds the line most of the time after the turn. Because the truth is unknown in practice, **innovation monitoring is the real-time health check** of a deployed filter.
+
+:::::{container} mcq
+Over 500 steps of a scalar filter ($n_y = 1$), the average NIS is 0.2. What does it suggest?
+
+::::{container} mcq-option
+The filter is excellent: small innovations mean small errors.
+:::{container} mcq-why
+A consistent filter has average NIS close to $n_y = 1$, not close to 0. Innovations that are much smaller than $\mathbf S_t$ predicts mean that the filter overstates its uncertainty.
+:::
+::::
+::::{container} mcq-option correct
+$\mathbf Q$ or $\mathbf R$ is too large: the filter is under-confident.
+:::{container} mcq-why
+Right. The measurements fall much closer to the predictions than the filter expects, so its error bars are too wide. Reducing $\mathbf Q$ or $\mathbf R$ would give a tighter, still honest, filter.
+:::
+::::
+::::{container} mcq-option
+The filter is diverging.
+:::{container} mcq-why
+A diverging filter has *large* innovations compared with $\mathbf S_t$, so its NIS is far *above* $n_y$.
+:::
+::::
+:::::
+
+:::::{container} mcq
+Which situation does the NIS test **not** detect?
+
+::::{container} mcq-option
+A sensor whose noise is larger than $\mathbf R$ says
+:::{container} mcq-why
+That makes innovations larger than $\mathbf S_t$ predicts, so the NIS rises. It is detected.
+:::
+::::
+::::{container} mcq-option
+A target that manoeuvres more than $\mathbf Q$ allows
+:::{container} mcq-why
+The predictions then miss the measurements by more than expected, and the NIS rises. It is detected (see the figure).
+:::
+::::
+::::{container} mcq-option correct
+A constant bias shared by the sensor and the model, for example a GPS antenna mounted 1 m off the vehicle centre and never modelled
+:::{container} mcq-why
+Right. If every measurement and therefore every estimate is shifted by the same amount, the predictions still match the measurements and the innovations look healthy. The NIS checks consistency *between* model and data; it cannot see an error that both share. Detecting it requires an independent reference.
+:::
+::::
+:::::

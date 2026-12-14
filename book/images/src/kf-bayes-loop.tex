@@ -1,0 +1,34 @@
+\documentclass[tikz]{standalone}
+\input{diagram-preamble}
+\begin{document}
+\begin{tikzpicture}
+% beliefs (centres at x = 0, 7, 14)
+\foreach \x/\c/\t/\e in {0/postc/belief at $t-1$/{p(\mathbf z_{t-1}\mid\mathbf y_{1:t-1})},
+                         7/predc/predicted belief/{p(\mathbf z_{t}\mid\mathbf y_{1:t-1})},
+                         14/postc/updated belief/{p(\mathbf z_{t}\mid\mathbf y_{1:t})}}{
+  \node[blk=\c, minimum width=3.4cm, minimum height=2.3cm] at (\x,0) {};
+  \node[font=\footnotesize\bfseries, text=\c] at (\x,0.85) {\t};
+  \node[font=\footnotesize] at (\x,-0.8) {$\e$};
+}
+\bump{0}{-0.45}{0.30}{0.85}{postc}
+\bump{7}{-0.45}{0.55}{0.55}{predc}
+\bump{14}{-0.45}{0.20}{1.05}{postc}
+\coordinate (a1) at (1.7,0); \coordinate (b1) at (5.3,0);
+\coordinate (a2) at (8.7,0); \coordinate (b2) at (12.3,0);
+\draw[arr] (a1) -- (b1);  \draw[arr] (a2) -- (b2);
+\node[font=\small\bfseries] at (3.5,-0.35) {1. predict};
+\node[lbl] at (3.5,-0.75) {uncertainty grows};
+\node[font=\small\bfseries] at (10.5,-0.35) {2. update};
+\node[lbl] at (10.5,-0.75) {uncertainty shrinks};
+% inputs from above
+\node[io=modelc] (dyn) at (3.5,1.9) {dynamics model\\ $p(\mathbf z_t\mid\mathbf z_{t-1})$};
+\node[io=measc] (meas) at (10.5,1.9) {measurement $\mathbf y_t$,\\ likelihood $p(\mathbf y_t\mid\mathbf z_t)$};
+\draw[darr=modelc] (dyn) -- (3.5,0.08);
+\draw[darr=measc] (meas) -- (10.5,0.08);
+% equations below
+\node[font=\footnotesize, align=center] at (3.5,-1.75) {$\displaystyle\int p(\mathbf z_t\mid\mathbf z_{t-1})\,p(\mathbf z_{t-1}\mid\mathbf y_{1:t-1})\,d\mathbf z_{t-1}$\\[2pt] {\color{muted}Chapman--Kolmogorov}};
+\node[font=\footnotesize, align=center] at (10.5,-1.75) {$\propto\ p(\mathbf y_t\mid\mathbf z_t)\;p(\mathbf z_t\mid\mathbf y_{1:t-1})$\\[2pt] {\color{muted}Bayes' rule}};
+% loop
+\draw[arr, draw=postc!80!black] (14,-1.15) -- (14,-2.75) -- node[below, lbl, text=postc!70!black]{next step, $t\leftarrow t+1$: the updated belief becomes the old belief} (0,-2.75) -- (0,-1.15);
+\end{tikzpicture}
+\end{document}

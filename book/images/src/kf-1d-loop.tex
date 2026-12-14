@@ -1,0 +1,35 @@
+\documentclass[tikz]{standalone}
+\input{diagram-preamble}
+\begin{document}
+\begin{tikzpicture}[node distance=0.9cm and 1.0cm]
+% ---------- mean path (bottom) ----------
+\node[font=\small] (y) at (0,0) {$y_t$};
+\node[sum] (s1) at (1.6,0) {};
+\node[blk=gainc, minimum width=1.3cm] (K) at (4.4,0) {$\times K_t$};
+\node[sum] (s2) at (7.2,0) {};
+\node[font=\small, anchor=west] (out) at (9.3,0) {$\mu_{t|t}$};
+\node[blk=modelc, minimum width=1.5cm] (D) at (7.2,-2.0) {delay\\ $t\to t+1$};
+\node[blk=modelc, minimum width=1.6cm] (F) at (4.4,-2.0) {$\mu\mapsto F\mu+b$};
+\node[blk=predc, minimum width=1.2cm] (H) at (1.6,-2.0) {$\times H$};
+\draw[arr] (y) -- node[pos=0.8, above, font=\footnotesize]{$+$} (s1);
+\draw[arr] (s1) -- node[above, lbl, text=ink]{$\tilde y_t$} node[below, lbl]{innovation} (K);
+\draw[arr] (K) -- node[pos=0.8, above, font=\footnotesize]{$+$} (s2);
+\draw[arr] (s2) -- (out);
+\draw[arr] (8.5,0) |- (D.east);
+\draw[arr] (D) -- (F);
+\draw[arr] (F.west) -- node[below, lbl, text=predc]{$\mu_{t|t-1}$} (H.east);
+\draw[arr] (H) -- node[pos=0.8, left, font=\footnotesize]{$-$} node[pos=0.35, left, lbl, text=predc]{$\hat y_t$} (s1);
+\draw[arr] ($(F.west)!0.5!(H.east)$) -- ++(0,0.8) -| node[pos=0.85, right, font=\footnotesize]{$+$} (s2.south);
+\node[font=\footnotesize\bfseries, text=ink, anchor=west] at (-0.4,-3.15) {data path: the estimate (uses the measurements)};
+% ---------- variance path (top) ----------
+\begin{scope}[yshift=3.3cm]
+\node[blk=predc, minimum width=2.2cm] (v1) at (1.0,0) {$\sigma^2_{t|t-1}=$\\ $F^2\sigma^2_{t-1|t-1}+q$};
+\node[blk=gainc, minimum width=2.4cm] (v2) at (4.4,0) {$K_t=\dfrac{H\sigma^2_{t|t-1}}{H^2\sigma^2_{t|t-1}+r}$};
+\node[blk=postc, minimum width=2.4cm] (v3) at (8.3,0) {$\sigma^2_{t|t}=$\\ $(1-K_tH)\,\sigma^2_{t|t-1}$};
+\draw[arr] (v1) -- (v2); \draw[arr] (v2) -- (v3);
+\draw[arr] (v3.north) -- ++(0,0.45) -| node[pos=0.25, above, lbl]{next step} (v1.north);
+\node[font=\footnotesize\bfseries, text=ink, anchor=west] at (-0.4,1.6) {variance path: no data enters, so $K_t$ can be computed in advance};
+\end{scope}
+\draw[darr=gainc] (v2.south) -- node[right, lbl, text=gainc]{gain} (K.north);
+\end{tikzpicture}
+\end{document}

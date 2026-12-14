@@ -1,0 +1,32 @@
+\documentclass[tikz]{standalone}
+\input{diagram-preamble}
+\begin{document}
+\begin{tikzpicture}
+\node[blk=postc, minimum width=3.6cm, minimum height=1.4cm] (prev) at (0,0)
+  {\textbf{previous posterior}\\ $\bm\mu_{t-1|t-1},\ \bm\Sigma_{t-1|t-1}$};
+\node[blk=predc, minimum width=5.4cm, minimum height=2.1cm] (pred) at (5.6,0)
+  {\textbf{prediction} (time update)\\[3pt]
+   $\bm\mu_{t|t-1}=\mathbf F_t\bm\mu_{t-1|t-1}+\mathbf B_t\mathbf u_t+\mathbf b_t$\\[2pt]
+   $\bm\Sigma_{t|t-1}=\mathbf F_t\bm\Sigma_{t-1|t-1}\mathbf F_t^\top+\mathbf Q_t$};
+\node[blk=gainc, minimum width=6.2cm, minimum height=2.9cm] (upd) at (12.2,0)
+  {\textbf{update} (measurement update)\\[3pt]
+   $\hat{\mathbf y}_t=\mathbf H_t\bm\mu_{t|t-1}+\mathbf D_t\mathbf u_t+\mathbf d_t$\\
+   $\mathbf S_t=\mathbf H_t\bm\Sigma_{t|t-1}\mathbf H_t^\top+\mathbf R_t$\\
+   $\mathbf K_t=\bm\Sigma_{t|t-1}\mathbf H_t^\top\mathbf S_t^{-1}$\\
+   $\bm\mu_{t|t}=\bm\mu_{t|t-1}+\mathbf K_t(\mathbf y_t-\hat{\mathbf y}_t)$\\
+   $\bm\Sigma_{t|t}=(\mathbf I-\mathbf K_t\mathbf H_t)\bm\Sigma_{t|t-1}$};
+\node[blk=postc, minimum width=3.6cm, minimum height=1.4cm] (new) at (12.2,-3.6)
+  {\textbf{new posterior}\\ $\bm\mu_{t|t},\ \bm\Sigma_{t|t}$};
+\node[io=modelc, minimum width=5.4cm] (model) at (5.6,2.4)
+  {\textbf{model and process noise}\\ $\mathbf F_t,\ \mathbf B_t\mathbf u_t,\ \mathbf b_t,\ \mathbf Q_t$};
+\node[io=measc, minimum width=6.2cm] (meas) at (12.2,2.85)
+  {\textbf{measurement and sensor noise}\\ $\mathbf y_t,\ \mathbf H_t,\ \mathbf D_t\mathbf u_t,\ \mathbf d_t,\ \mathbf R_t$};
+\node[lbl, text=ink, anchor=west] at (12.4,-1.8) {innovation\\ $\tilde{\mathbf y}_t=\mathbf y_t-\hat{\mathbf y}_t$};
+\draw[arr] (prev) -- (pred);
+\draw[arr] (pred) -- (upd);
+\draw[arr] (upd) -- (new);
+\draw[darr=modelc] (model) -- (pred);
+\draw[darr=measc] (meas) -- (upd);
+\draw[arr, draw=postc!80!black] (new.west) -| node[pos=0.25, below, lbl, text=postc!70!black]{next time step} (prev.south);
+\end{tikzpicture}
+\end{document}
