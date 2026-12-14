@@ -69,7 +69,7 @@ Engineers often draw the filter as a block diagram. Written for a general scalar
 - The **variance path** (top) contains no data. It decides how large that fraction is.
 
 :::::{container} mcq
-Two engineers run the same 1-D filter (same $q$, $r$, $\sigma_0^2$) on different recordings. One recording is calm, the other full of outliers. At step 20, how do their gains $K_{20}$ compare?
+Two engineers run the same standard linear 1-D Kalman filter, with the same **fixed** $q$, $r$ and $\sigma_0^2$ and no outlier rejection, on different recordings. One recording is calm, the other full of outliers. After 20 steps, how do their gains $K_{20}$ compare?
 
 ::::{container} mcq-option
 The noisy recording has the larger gain, because the filter has more to correct.
@@ -86,7 +86,9 @@ A standard Kalman filter cannot learn this: $r$ is fixed, and the variance path 
 ::::{container} mcq-option correct
 They are exactly equal.
 :::{container} mcq-why
-Right. The gain is computed on the variance path, which uses only $q$, $r$ and $\sigma_0^2$. It could have been computed before either recording was made.
+Right. The gain is computed on the variance path, which uses only $q$, $r$ and $\sigma_0^2$. Both runs start from the same $\sigma_0^2$, and no measurement ever enters the variance recursion, so the two runs have the same variance and gain at **every** step, not just at step 20. The earlier measurements change only the mean. The whole gain sequence could have been computed before either recording was made.
+
+This holds only for the standard linear filter. The covariance, and therefore the gain, does depend on the data in an EKF (the Jacobians are evaluated at the estimate), in adaptive filters that re-estimate $q$ or $r$ from the innovations, and when measurements are rejected by a gate or missing (those steps skip the update).
 :::
 ::::
 :::::
