@@ -1,0 +1,30 @@
+% Shared preamble for the block diagrams of the book (compiled with build_diagrams.sh)
+\usepackage{amsmath,amssymb,bm}
+\usepackage[T1]{fontenc}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{predc}{HTML}{2563EB}   % prediction (blue)
+\definecolor{measc}{HTML}{DC2626}   % measurement (red)
+\definecolor{postc}{HTML}{16A34A}   % posterior (green)
+\definecolor{modelc}{HTML}{7C3AED}  % model (purple)
+\definecolor{gainc}{HTML}{EA580C}   % gain (orange)
+\tikzset{
+  every picture/.style={line width=0.8pt, font=\small, color=ink},
+  blk/.style={draw=#1, fill=#1!8, rounded corners=3pt, very thick, align=center, inner sep=5pt},
+  blk/.default=ink,
+  io/.style={draw=#1, dashed, fill=#1!5, rounded corners=3pt, thick, align=center, inner sep=4pt},
+  io/.default=muted,
+  arr/.style={-{Latex[length=2.6mm]}, thick, draw=ink!80},
+  darr/.style={-{Latex[length=2.4mm]}, thick, dashed, draw=#1},
+  darr/.default=muted,
+  lbl/.style={font=\footnotesize, text=muted, align=center},
+  sum/.style={circle, draw=ink, thick, fill=white, minimum size=6.5mm, inner sep=0pt},
+  show background rectangle,
+  background rectangle/.style={fill=white, draw=none, rounded corners=8pt},
+  inner frame sep=8pt,
+}
+% small Gaussian bump: \bump{x}{y}{width scale}{height}{colour}
+\newcommand{\bump}[5]{\draw[#5, very thick, smooth, domain=-1.6:1.6, samples=40]
+  plot ({#1+#3*\x},{#2+#4*exp(-\x*\x/0.32)});}

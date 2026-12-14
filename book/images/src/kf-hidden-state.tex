@@ -1,0 +1,23 @@
+\documentclass[tikz]{standalone}
+\input{diagram-preamble}
+\begin{document}
+\begin{tikzpicture}
+% state components
+\node[blk=predc, minimum width=2.6cm, minimum height=1.1cm] (p) at (0,0) {\textbf{position} $p_t$\\ {\footnotesize measured}};
+\node[blk=modelc, minimum width=2.6cm, minimum height=1.1cm] (v) at (0,-2.6) {\textbf{velocity} $v_t$\\ {\footnotesize never measured}};
+\draw[arr, draw=modelc] (v.north) -- node[left, lbl, text=modelc, align=right]{prediction\\ $p_t=p_{t-1}+\Delta t\,v_{t-1}$\\ creates the\\ correlation $\Sigma_{pv}$} (p.south);
+% sensor
+\node[io=measc, minimum width=2.6cm] (sens) at (5.0,0) {sensor\\ $y_t=p_t+r_t$\\ ($\mathbf H=[1\ \ 0]$)};
+\draw[darr=measc] ([yshift=0.25cm]p.east) -- ([yshift=0.25cm]sens.west);
+\node[blk=ink, minimum width=2.6cm] (inn) at (9.6,0) {innovation\\ $\tilde y_t=y_t-\hat p_{t|t-1}$};
+\draw[arr] (sens) -- (inn);
+% corrections
+\node[blk=gainc, minimum width=3.9cm] (cp) at (9.6,-1.65) {$K_p=\dfrac{\Sigma_{pp}}{\Sigma_{pp}+R}$\ \ corrects $p$};
+\node[blk=gainc, minimum width=3.9cm] (cv) at (9.6,-3.35) {$K_v=\dfrac{\Sigma_{pv}}{\Sigma_{pp}+R}$\ \ corrects $v$};
+\draw[arr] (inn) -- (cp);
+\draw[arr] (cp) -- (cv);
+\draw[arr, draw=gainc] (cp.west) -- (2.2,-1.65) -- (2.2,-0.3) -- ([yshift=-0.3cm]p.east);
+\draw[arr, draw=gainc] (cv.west) -- (2.8,-3.35) |- (v.east);
+\node[lbl, align=left, anchor=north west, text=ink] at (5.9,-4.15) {If $\Sigma_{pv}=0$, then $K_v=0$: a position\\ measurement says nothing about velocity.};
+\end{tikzpicture}
+\end{document}

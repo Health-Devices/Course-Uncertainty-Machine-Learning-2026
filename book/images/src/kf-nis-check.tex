@@ -1,0 +1,19 @@
+\documentclass[tikz]{standalone}
+\input{diagram-preamble}
+\begin{document}
+\begin{tikzpicture}
+\node[blk=predc, minimum width=3.0cm, minimum height=1.2cm] (kf) at (0,0) {\textbf{running filter}\\ predicts $\hat{\mathbf y}_t$, $\mathbf S_t$};
+\node[io=measc] (y) at (0,2.0) {measurement $\mathbf y_t$};
+\node[blk=ink, minimum width=3.2cm] (inn) at (4.3,0) {innovation\\ $\tilde{\mathbf y}_t=\mathbf y_t-\hat{\mathbf y}_t$};
+\node[blk=gainc, minimum width=3.4cm] (nis) at (8.7,0) {NIS\\ $\epsilon_t=\tilde{\mathbf y}_t^\top\mathbf S_t^{-1}\tilde{\mathbf y}_t$};
+\node[blk=postc, minimum width=3.6cm] (cmp) at (13.3,0) {compare with $\chi^2_{n_y}$\\ mean $n_y$, 95\% bound};
+\draw[darr=measc] (y) -- (kf);
+\draw[arr] (kf) -- (inn); \draw[arr] (inn) -- (nis); \draw[arr] (nis) -- (cmp);
+\node[blk=measc, minimum width=4.6cm, align=left] (hi) at (9.4,-2.4) {\textbf{average NIS} $\gg n_y$: uncertainty too small\\ ($\mathbf Q$ or $\mathbf R$ too small, bias, wrong model)};
+\node[blk=predc, minimum width=4.6cm, align=left] (lo) at (15.4,-2.4) {\textbf{average NIS} $\ll n_y$: uncertainty\\ too large ($\mathbf Q$ or $\mathbf R$ too large)};
+\draw[arr] (cmp.south) -- ++(0,-0.6) -| (hi.north);
+\draw[arr] (cmp.south) -- ++(0,-0.6) -| (lo.north);
+\draw[darr] (hi.west) -| node[pos=0.25, below, lbl]{retune or fix the model} (kf.south);
+\node[lbl, text=ink, anchor=west] at (-1.4,-3.55) {No ground truth needed: only the measurements and the filter's own predictions.};
+\end{tikzpicture}
+\end{document}

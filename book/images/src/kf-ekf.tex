@@ -1,0 +1,12 @@
+\documentclass[tikz]{standalone}
+\input{diagram-preamble}
+\begin{document}
+\begin{tikzpicture}
+\node[blk=modelc, minimum width=3.4cm] (m) at (0,0) {\textbf{nonlinear model}\\ $\mathbf z_t=f(\mathbf z_{t-1},\mathbf u_t)+\mathbf q_t$\\ $\mathbf y_t=h(\mathbf z_t)+\mathbf r_t$};
+\node[blk=gainc, minimum width=3.8cm] (j) at (5.4,0) {\textbf{linearize at the estimate}\\ $\mathbf F_t=\dfrac{\partial f}{\partial\mathbf z}\Big|_{\bm\mu_{t-1|t-1}}$,\ \ $\mathbf H_t=\dfrac{\partial h}{\partial\mathbf z}\Big|_{\bm\mu_{t|t-1}}$};
+\node[blk=predc, minimum width=4.4cm] (k) at (11.3,0) {\textbf{Kalman equations}\\ means through $f$ and $h$:\\ $\bm\mu_{t|t-1}=f(\bm\mu_{t-1|t-1},\mathbf u_t)$, \ $\hat{\mathbf y}_t=h(\bm\mu_{t|t-1})$\\ covariances and gain with $\mathbf F_t$, $\mathbf H_t$};
+\draw[arr] (m) -- (j); \draw[arr] (j) -- (k);
+\draw[arr, draw=postc!80!black] (k.south) -- ++(0,-0.6) -| node[pos=0.25, below, lbl, text=postc!70!black]{new estimate: linearize again at the next step} (j.south);
+\node[lbl, text=measc!80!black, anchor=north] at (5.4,-2.0) {Accurate only if $f$ and $h$ are nearly linear over the spread of the uncertainty.};
+\end{tikzpicture}
+\end{document}

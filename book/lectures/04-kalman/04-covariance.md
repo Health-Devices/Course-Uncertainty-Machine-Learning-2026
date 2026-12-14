@@ -71,6 +71,52 @@ show(fig, height=600)
 - The principal axes (dotted) are the eigenvectors of $\boldsymbol\Sigma$, with half-lengths $2\sqrt{\lambda_i}$.
 - The area is proportional to $\sqrt{\det\boldsymbol\Sigma}=\sigma_1\sigma_2\sqrt{1-\rho^2}$. Correlation **reduces** joint uncertainty: knowing one variable tells us something about the other.
 
+:::::{container} mcq
+An uncertainty ellipse runs from the upper left to the lower right. What does that tell you?
+
+::::{container} mcq-option
+$\sigma_1 > \sigma_2$
+:::{container} mcq-why
+The relative sizes of $\sigma_1$ and $\sigma_2$ decide which way an *untilted* ellipse is stretched. The tilt comes from the correlation.
+:::
+::::
+::::{container} mcq-option correct
+$\rho < 0$: when $z_1$ is above its mean, $z_2$ tends to be below its mean.
+:::{container} mcq-why
+Right. A tilt along the negative diagonal means negative correlation. Set $\rho = -0.7$ in the figure to see it.
+:::
+::::
+::::{container} mcq-option
+$\rho = 0$, because the ellipse is still centred at the mean
+:::{container} mcq-why
+Every ellipse is centred at the mean. With $\rho = 0$ its axes would be horizontal and vertical.
+:::
+::::
+:::::
+
+:::::{container} mcq
+Keep $\sigma_1$ and $\sigma_2$ fixed. Which correlation gives the **smallest** ellipse area?
+
+::::{container} mcq-option
+$\rho = 0$
+:::{container} mcq-why
+With $\rho = 0$ the area is largest: $\sqrt{1-\rho^2}$ is 1.
+:::
+::::
+::::{container} mcq-option correct
+$\rho = 0.9$ (or $-0.9$)
+:::{container} mcq-why
+Right. The area is proportional to $\sqrt{1-\rho^2}$, which is $0.44$ for $|\rho| = 0.9$. Strongly correlated variables leave less room for joint uncertainty, even though each one alone is as uncertain as before.
+:::
+::::
+::::{container} mcq-option
+It does not depend on $\rho$, only on $\sigma_1$ and $\sigma_2$.
+:::{container} mcq-why
+The marginal spreads do not depend on $\rho$, but the joint area does: watch the title of the figure as you move the slider.
+:::
+::::
+:::::
+
 :::{admonition} Problem 1.1: A 2-D joint distribution
 :class: note
 Two random time series have means $\mu_1=1$, $\mu_2=2$, variances $\sigma_1^2=1$, $\sigma_2^2=2$, and correlation coefficient $\rho=0.5$.
@@ -90,6 +136,33 @@ Use the slider above to check your answers to 3 and 4.
 2. $\text{COV}(z_1, z_2) = \rho \sigma_1 \sigma_2 = 0.5 \cdot 1 \cdot \sqrt{2} \approx 0.707$.
 3. The density has elliptical contours centred at $(\mu_1, \mu_2) = (1, 2)$. With $\rho = 0.5 > 0$, the ellipse tilts along the positive diagonal. The spread is larger in the $z_2$ direction ($\sigma_2 = \sqrt{2}$) than in $z_1$ ($\sigma_1 = 1$).
 4. With $\rho = -0.5$ the ellipse tilts along the negative diagonal (negative correlation). With $\rho = 0$ its axes align with the coordinate axes (no correlation).
+:::
+
+:::{admonition} Problem 1.2 (problem set): Covariance and correlation
+:class: note
+1. Define the sample covariance between two time series $z_1(t)$ and $z_2(t)$ with $N$ samples.
+2. Define the correlation coefficient $\rho(z_1, z_2)$ and explain its range and interpretation.
+3. If $\text{COV}(z_1, z_2) = 3.0$, $\sigma_1 = 2$ and $\sigma_2 = 3$, compute the correlation coefficient.
+4. What does $\rho = 0.9$ imply about the relationship between $z_1$ and $z_2$?
+:::
+
+:::{dropdown} Solution
+1. Sample covariance (biased estimator):
+
+   $$
+   \text{COV}(z_1, z_2) = \frac{1}{N} \sum_{t=1}^{N} \big(z_1(t) - \bar z_1\big)\big(z_2(t) - \bar z_2\big),
+   $$
+
+   where $\bar z_i$ is the sample mean. The unbiased version divides by $N-1$.
+2. Correlation coefficient:
+
+   $$
+   \rho(z_1, z_2) = \frac{\text{COV}(z_1, z_2)}{\sigma_1 \sigma_2}, \qquad \rho \in [-1, 1].
+   $$
+
+   $\rho > 0$: positive relationship; $\rho < 0$: negative; $\rho = 0$: uncorrelated; $|\rho| = 1$: perfectly linear.
+3. $\rho = \dfrac{3.0}{2 \times 3} = 0.5$.
+4. A strong positive correlation: when $z_1$ is high, $z_2$ tends to be high too. The relationship is nearly, but not perfectly, linear. In a filter, this is what lets a measurement of $z_1$ correct $z_2$.
 :::
 
 ## What prediction and update do to $\boldsymbol\Sigma$
@@ -153,6 +226,29 @@ show(fig, height=560)
 - Adding $\mathbf Q_t$ **inflates** the ellipse. This is the only source of new uncertainty.
 - Without measurements the ellipse keeps growing. A single position measurement collapses it in position **and** in velocity.
 
+:::::{container} mcq
+The filter starts with a **diagonal** covariance (position and velocity uncorrelated) and a diagonal $\mathbf Q$. Which step creates the correlation between them?
+
+::::{container} mcq-option correct
+The multiplication by $\mathbf F$ in the prediction
+:::{container} mcq-why
+Right. $p_t = p_{t-1} + \Delta t\,v_{t-1}$: the new position depends on the old velocity, so $\mathbf F\boldsymbol\Sigma\mathbf F^\top$ has an off-diagonal term $\Delta t\,\Sigma_{vv}$.
+:::
+::::
+::::{container} mcq-option
+Adding $\mathbf Q$
+:::{container} mcq-why
+A diagonal $\mathbf Q$ adds variance to each component separately; it cannot create correlation.
+:::
+::::
+::::{container} mcq-option
+The update with the position measurement
+:::{container} mcq-why
+The update *uses* the correlation (to correct the velocity), but with a diagonal predicted covariance there would be nothing to use. The correlation must already be there.
+:::
+::::
+:::::
+
 ## Why measuring position also reduces velocity uncertainty
 
 Write the predicted covariance in blocks, $\boldsymbol\Sigma_{t|t-1}=\begin{bmatrix}\Sigma_{pp}&\Sigma_{pv}\\ \Sigma_{pv}&\Sigma_{vv}\end{bmatrix}$. With $\mathbf H_t=[1\ \ 0]$,
@@ -176,6 +272,40 @@ $$
 - The **velocity gain** $K_v$ is *linear* in the cross-covariance $\Sigma_{pv}$, which the prediction step created. It sets the direction and size of the velocity correction $K_v\tilde y_t$.
 - The **reduction in velocity variance** is *quadratic* in $\Sigma_{pv}$. Positive and negative correlation remove the same amount, and the fraction removed is $\rho^2K_p$.
 - If $\Sigma_{pv}=0$ ($\rho=0$), measuring position tells us **nothing** about velocity.
+
+The diagram traces the information from the sensor to the velocity:
+
+```{image} ../../images/kf-hidden-state.svg
+:alt: Diagram of how a position measurement corrects velocity. The prediction step makes position depend on velocity, which creates the correlation Sigma p v. The sensor measures position only. The innovation is multiplied by the gain K p to correct position and by K v, proportional to Sigma p v, to correct velocity. If Sigma p v is zero, K v is zero.
+:class: diagram
+:width: 90%
+:align: center
+```
+
+:::{admonition} Worked example: correcting a velocity you never measured
+:class: note
+After the prediction, $\boldsymbol\Sigma_{t|t-1} = \begin{bmatrix}4 & 2\\ 2 & 3\end{bmatrix}$ (position first), the position sensor has $R = 1$, and the innovation is $\tilde y_t = 2$.
+
+1. Compute $K_p$ and $K_v$, and the corrections to position and velocity.
+2. Compute the velocity variance after the update, and check it against $1-\rho^2K_p$.
+3. What changes if $\Sigma_{pv} = -2$?
+:::
+
+:::{dropdown} Solution
+1. $S_t = 4 + 1 = 5$, so $K_p = 4/5 = 0.8$ and $K_v = 2/5 = 0.4$. The position moves by $0.8 \times 2 = 1.6$ and the velocity by $0.4 \times 2 = 0.8$.
+2. $\Sigma_{vv,\,t|t} = 3 - 2^2/5 = 2.2$. With $\rho = 2/\sqrt{4\times3} = 0.577$, $1 - \rho^2 K_p = 1 - 0.333\times0.8 = 0.733$, and indeed $2.2/3 = 0.733$: the measurement removed 27% of the velocity variance.
+3. $K_v = -0.4$: the velocity correction changes sign ($-0.8$). The variance reduction is the same, $(-2)^2/5 = 0.8$, because it depends on $\Sigma_{pv}^2$.
+:::
+
+```{code-cell} ipython3
+:tags: [hide-cell]
+# Check the worked example with the full matrix update
+for Spv in (2.0, -2.0):
+    P = np.array([[4.0, Spv], [Spv, 3.0]]); H = np.array([[1.0, 0.0]]); Rm = np.array([[1.0]])
+    S = H @ P @ H.T + Rm; K = P @ H.T / S
+    P_post = (np.eye(2) - K @ H) @ P
+    print(f"Sigma_pv = {Spv:+.0f}: K = {K.ravel()}, corrections = {(2 * K).ravel()}, velocity variance after = {P_post[1, 1]:.3f}")
+```
 
 Let us check this on the covariance after three predictions from the figure above:
 

@@ -1,0 +1,36 @@
+\documentclass[tikz]{standalone}
+\input{diagram-preamble}
+\definecolor{cor2bg}{RGB}{255,248,215}
+\definecolor{thm3bg}{RGB}{253,230,224}
+\definecolor{thm2bg}{RGB}{209,247,223}
+\definecolor{cor1bg}{RGB}{243,229,245}
+\begin{document}
+\begin{tikzpicture}[
+  hdr/.style={font=\bfseries\large, text=ink},
+  bay/.style={draw=ink!60, fill=black!4, rounded corners=3pt, very thick, align=center, text width=6.4cm, minimum height=1.5cm},
+  idt/.style={draw=ink!60, rounded corners=3pt, very thick, align=center, text width=3.4cm, minimum height=1.3cm},
+  kfb/.style={draw=postc!70!black, fill=postc!8, rounded corners=3pt, very thick, align=center, text width=6.0cm, minimum height=1.3cm},
+  lab/.style={font=\footnotesize, text=muted, align=center}]
+\node[hdr] at (0,1.5) {Bayesian filter};
+\node[hdr] at (7.0,1.5) {Gaussian identity};
+\node[hdr] at (13.6,1.5) {Kalman filter};
+\node[bay] (P) at (0,0) {\textbf{Predict} (Chapman--Kolmogorov)\\[3pt]
+$\displaystyle p(\mathbf z_t|\mathbf y_{1:t-1})=\int p(\mathbf z_t|\mathbf z_{t-1})\,p(\mathbf z_{t-1}|\mathbf y_{1:t-1})\,d\mathbf z_{t-1}$};
+\node[idt, fill=cor2bg] (C2) at (7.0,0) {\textbf{Corollary 2}\\ predictive $p(\bm y)$};
+\node[kfb] (KP) at (13.6,0) {$\bm\mu_{t|t-1}=\mathbf F_t\bm\mu_{t-1|t-1}+\mathbf B_t\mathbf u_t+\mathbf b_t$\\[2pt] $\bm\Sigma_{t|t-1}=\mathbf F_t\bm\Sigma_{t-1|t-1}\mathbf F_t^\top+\mathbf Q_t$};
+\draw[arr] (P) -- node[lab, above]{$\bm x=\mathbf z_{t-1}$} node[lab, below]{$\bm y=\mathbf z_t$} (C2);
+\draw[arr] (C2) -- node[lab, above]{rename} (KP);
+\node[bay] (U) at (0,-3.2) {\textbf{Update} (Bayes' rule)\\[3pt]
+$\displaystyle p(\mathbf z_t|\mathbf y_{1:t})=\frac{p(\mathbf y_t|\mathbf z_t)\,p(\mathbf z_t|\mathbf y_{1:t-1})}{p(\mathbf y_t|\mathbf y_{1:t-1})}=\frac{\text{joint}}{\text{marginal}}$};
+\node[idt, fill=thm3bg] (T3) at (7.0,-2.3) {\textbf{Theorem 3}\\ build the joint of $(\bm x,\bm y)$};
+\node[idt, fill=thm2bg] (T2) at (7.0,-4.3) {\textbf{Theorem 2}\\ condition on the observed $\bm y$};
+\node[kfb] (KJ) at (13.6,-2.3) {$\hat{\mathbf y}_t=\mathbf H_t\bm\mu_{t|t-1}+\mathbf D_t\mathbf u_t+\mathbf d_t$\\[2pt] $\mathbf S_t=\mathbf H_t\bm\Sigma_{t|t-1}\mathbf H_t^\top+\mathbf R_t$};
+\node[kfb] (KU) at (13.6,-4.3) {$\mathbf K_t=\bm\Sigma_{t|t-1}\mathbf H_t^\top\mathbf S_t^{-1}$\\[1pt] $\bm\mu_{t|t}=\bm\mu_{t|t-1}+\mathbf K_t(\mathbf y_t-\hat{\mathbf y}_t)$\\[1pt] $\bm\Sigma_{t|t}=(\mathbf I-\mathbf K_t\mathbf H_t)\bm\Sigma_{t|t-1}$};
+\draw[arr] (U.east |- T3.west) -- node[lab, above, align=center]{$\bm x=\mathbf z_t$\\ $\bm y=\mathbf y_t$} (T3.west);
+\draw[arr] (T3) -- node[lab, right]{joint} (T2);
+\draw[arr] (T3) -- node[lab, above]{rename} (KJ);
+\draw[arr] (T2) -- node[lab, above]{rename} (KU);
+\draw[darr=predc] (KP.south) -- ++(0,-0.55) -| node[lab, pos=0.12, below, text=predc]{the prediction is the prior of the update} (U.north);
+\draw[darr=postc] (KU.south) -- ++(0,-0.5) -| node[lab, pos=0.2, below, text=postc!70!black]{the posterior at $t$ is the input of the prediction at $t+1$} ([xshift=-0.45cm]P.west) -- (P.west);
+\end{tikzpicture}
+\end{document}

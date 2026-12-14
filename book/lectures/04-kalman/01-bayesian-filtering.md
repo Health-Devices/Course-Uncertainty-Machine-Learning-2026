@@ -46,6 +46,29 @@ Depending on which data we condition on, three kinds of inference are possible:
 
 This lecture is about filtering: computing the posterior of the current state, online, as each measurement arrives.
 
+:::::{container} mcq
+A traffic engineer uses all of yesterday's loop-detector counts to estimate how many cars were on a bridge at 8:00 yesterday morning. Which inference task is this?
+
+::::{container} mcq-option
+Filtering
+:::{container} mcq-why
+Filtering uses only the data up to the time of interest. Here the engineer also uses the counts recorded after 8:00.
+:::
+::::
+::::{container} mcq-option correct
+Smoothing
+:::{container} mcq-why
+Yes. The time of interest (8:00) lies in the past and the estimate uses data from before **and** after it: $p(\mathbf z_t\mid\mathbf y_{1:T})$ with $T>t$.
+:::
+::::
+::::{container} mcq-option
+Prediction
+:::{container} mcq-why
+Prediction estimates a future state from past data. Here the state of interest is in the past.
+:::
+::::
+:::::
+
 ## Why the Kalman filter?
 
 When the dynamics and the measurements are **linear** and all noise is **Gaussian**, the filtering problem has an **exact, closed-form solution**: the Kalman filter. It is
@@ -94,6 +117,35 @@ This factorization encodes two assumptions:
 Together, these assumptions mean that the posterior $p(\mathbf z_{t-1}\mid\mathbf y_{1:t-1})$ summarizes **everything** the past measurements tell us about the future. We never need to store old data, so filtering can be done **recursively**.
 :::
 
+:::::{container} mcq
+A tracker keeps only its current belief and throws every old measurement away. Why does it lose nothing?
+
+::::{container} mcq-option
+Because the measurement noise is independent from step to step.
+:::{container} mcq-why
+Independent noise is part of the story, but on its own it does not explain why old data can be dropped. The state dynamics matter too.
+:::
+::::
+::::{container} mcq-option correct
+Because, under the Markov and conditional-independence assumptions, the current belief already contains everything the old measurements say about the future.
+:::{container} mcq-why
+Right. Future states depend on the past only through $\mathbf z_{t-1}$, and measurements depend only on the current state, so $p(\mathbf z_{t-1}\mid\mathbf y_{1:t-1})$ is a complete summary.
+:::
+::::
+::::{container} mcq-option
+Because old measurements are less accurate than new ones.
+:::{container} mcq-why
+Old and new measurements can be equally accurate. They are not needed because their information is already in the belief.
+:::
+::::
+::::{container} mcq-option
+Only because the model is linear and Gaussian.
+:::{container} mcq-why
+The recursion holds for any model with these two assumptions, linear or not. Linearity and Gaussian noise are what make the recursion computable in closed form.
+:::
+::::
+:::::
+
 ## The Bayesian filter
 
 The goal is to compute $p(\mathbf z_t \mid \mathbf y_{1:t})$ recursively. We start from a prior $p(\mathbf z_0) = \mathcal N(\mathbf z_0 \mid \boldsymbol\mu_0, \boldsymbol\Sigma_0)$ and then repeat two steps for $t = 1, 2, \ldots$
@@ -110,7 +162,36 @@ $$
 p(\mathbf z_t \mid \mathbf y_{1:t}) = \frac{p(\mathbf y_t \mid \mathbf z_t)\, p(\mathbf z_t \mid \mathbf y_{1:t-1})}{p(\mathbf y_t \mid \mathbf y_{1:t-1})}.
 $$
 
-**Prediction propagates uncertainty**, so the distribution gets wider. **The update incorporates evidence**, so it gets narrower.
+**Prediction propagates uncertainty**, so the distribution gets wider. **The update incorporates evidence**, so it gets narrower. The block diagram shows the cycle and what each step needs.
+
+```{image} ../../images/kf-bayes-loop.svg
+:alt: Block diagram of the Bayesian filter. The belief at time t minus 1 enters the predict step, which uses the dynamics model and produces a wider predicted belief. The update step combines it with the measurement likelihood and produces a narrower updated belief, which loops back as the belief for the next step.
+:class: diagram
+:width: 100%
+```
+
+:::::{container} mcq
+Which of the two steps uses the new measurement $\mathbf y_t$?
+
+::::{container} mcq-option
+The prediction step
+:::{container} mcq-why
+The prediction uses only the previous belief and the dynamics model $p(\mathbf z_t\mid\mathbf z_{t-1})$. It happens *before* the measurement is used.
+:::
+::::
+::::{container} mcq-option correct
+The update step
+:::{container} mcq-why
+Right. The measurement enters only through the likelihood $p(\mathbf y_t\mid\mathbf z_t)$ in Bayes' rule.
+:::
+::::
+::::{container} mcq-option
+Both steps
+:::{container} mcq-why
+Only the update uses $\mathbf y_t$. If a measurement is missing, a filter simply skips the update and keeps the prediction.
+:::
+::::
+:::::
 
 :::{dropdown} Derivation of the prediction step
 Start from the posterior at time $t-1$ and introduce $\mathbf z_{t-1}$ by marginalization:
@@ -197,6 +278,80 @@ As you move the slider, notice three things:
 
 If the cycle is repeated, the widening (prediction) and the narrowing (update) balance and the width settles to a **steady state**. We will come back to this in [Understanding the Kalman gain](05-kalman-gain.md).
 
+:::::{container} mcq
+In the figure, set $r = 0.8$. The prediction has variance $0.8$ too. What is the posterior variance?
+
+::::{container} mcq-option
+$0.8$: the average of the two variances
+:::{container} mcq-why
+Variances do not average. Two independent pieces of information give a result more precise than either.
+:::
+::::
+::::{container} mcq-option correct
+$0.4$: half of either variance
+:::{container} mcq-why
+Right. Precisions add: $1/0.8 + 1/0.8 = 2.5$, so the variance is $1/2.5 = 0.4$. Two equally good sources halve the variance.
+:::
+::::
+::::{container} mcq-option
+$1.6$: the sum of the two variances
+:::{container} mcq-why
+Adding variances is what the *prediction* step does (old uncertainty plus process noise). The update combines information, so the uncertainty shrinks.
+:::
+::::
+:::::
+
+### Worked example: a Bayesian filter with three cells
+
+The recursion does not need Gaussians. A robot moves along a corridor of three cells. Cells 1 and 3 have a door; cell 2 does not.
+
+- **Belief before the step:** $p(z_0) = (0.5,\ 0.5,\ 0)$ for cells 1, 2, 3.
+- **Dynamics:** the robot moves one cell to the right with probability $0.8$ and stays where it is with probability $0.2$ (in cell 3 it always stays).
+- **Sensor:** a door detector reports "door" with probability $0.9$ in front of a door and $0.2$ in front of a wall.
+
+The robot moves once and the detector reports **"door"**. Where is it?
+
+:::{dropdown} Solution
+**Predict.** Each cell collects probability from the cells that can move into it:
+
+$$
+\begin{aligned}
+p(z_1 = 1) &= 0.2 \times 0.5 = 0.10,\\
+p(z_1 = 2) &= 0.8 \times 0.5 + 0.2 \times 0.5 = 0.50,\\
+p(z_1 = 3) &= 0.8 \times 0.5 + 1 \times 0 = 0.40 .
+\end{aligned}
+$$
+
+This sum over the previous cell is the discrete version of the Chapman–Kolmogorov integral. The belief has spread over all three cells.
+
+**Update.** Multiply by the likelihood of "door", $(0.9,\ 0.2,\ 0.9)$:
+
+$$
+(0.10 \times 0.9,\ 0.50 \times 0.2,\ 0.40 \times 0.9) = (0.09,\ 0.10,\ 0.36).
+$$
+
+These numbers sum to $0.55$, the probability of seeing a door, $p(y_1 \mid y_{1:0})$. Dividing by it gives the posterior
+
+$$
+p(z_1 \mid \text{door}) = (0.164,\ 0.182,\ 0.655).
+$$
+
+The robot is most likely in cell 3. Cell 2 still has 18%: it had the largest predicted probability, but its likelihood is small.
+:::
+
+```{code-cell} ipython3
+:tags: [hide-cell]
+# Check the three-cell example
+b0 = np.array([0.5, 0.5, 0.0])
+T = np.array([[0.2, 0.8, 0.0],      # from cell 1: stay, move right
+              [0.0, 0.2, 0.8],      # from cell 2
+              [0.0, 0.0, 1.0]])     # from cell 3: always stays
+pred = b0 @ T
+lik = np.array([0.9, 0.2, 0.9])
+unnorm = pred * lik
+print("predicted:", pred, " evidence p(door) =", unnorm.sum(), " posterior:", np.round(unnorm / unnorm.sum(), 3))
+```
+
 ## The catch: two integrals
 
 The prediction needs an integral over $\mathbf z_{t-1}$, and the update needs the normalizing constant
@@ -205,7 +360,30 @@ $$
 p(\mathbf y_t\mid\mathbf y_{1:t-1}) = \int p(\mathbf y_t\mid\mathbf z_t)\,p(\mathbf z_t\mid\mathbf y_{1:t-1})\,d\mathbf z_t .
 $$
 
-For general nonlinear or non-Gaussian models these integrals have **no closed form**, which is why approximations such as the extended Kalman filter, the unscented Kalman filter and particle filters exist.
+For general nonlinear or non-Gaussian models these integrals have **no closed form**, which is why approximations such as the extended Kalman filter, the unscented Kalman filter and particle filters exist. (The three-cell example could be computed exactly only because the state has three values, so the integrals became sums.)
+
+:::::{container} mcq
+A passive sonar measures only the bearing of a ship, $y_t = \arctan(s_{y,t}/s_{x,t}) + r_t$. Why can't we just run the Bayesian filter equations exactly?
+
+::::{container} mcq-option
+The Markov assumption does not hold for ships.
+:::{container} mcq-why
+A constant-velocity ship model is Markov. The problem is not the assumptions but the calculation.
+:::
+::::
+::::{container} mcq-option correct
+With a nonlinear measurement the posterior is no longer Gaussian, and the prediction and normalizing integrals have no closed form.
+:::{container} mcq-why
+Right. The recursion is still correct, but nobody can evaluate it exactly. This is where approximations (EKF, UKF, particle filters) come in.
+:::
+::::
+::::{container} mcq-option
+Bearings contain no information about position.
+:::{container} mcq-why
+A bearing does carry information (the target is somewhere along a line). Range is unobservable from a single bearing, but several bearings over time constrain it.
+:::
+::::
+:::::
 
 :::{admonition} Linear dynamics + linear observations + Gaussian noise
 :class: tip

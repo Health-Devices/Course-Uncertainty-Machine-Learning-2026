@@ -25,6 +25,38 @@ rmse = lambda e: float(np.sqrt(np.mean(np.square(e))))
 
 ## Example: constant-velocity tracking in 2-D
 
+Before reading the model, try to write it yourself.
+
+:::{admonition} Problem 2.1 (problem set): Constant-velocity model
+:class: note
+An object moves in 2-D with constant velocity. The state is $\mathbf z_t = [z_{1,t}, \dot z_{1,t}, z_{2,t}, \dot z_{2,t}]^\top$.
+
+1. Derive the state transition matrix $F$ for sampling interval $\Delta t$.
+2. If only the position $(z_1, z_2)$ is measured, what is $H$?
+:::
+
+:::{dropdown} Solution
+1. For each coordinate, the new position is the old position plus velocity × $\Delta t$, and the velocity is unchanged. In one dimension, with state $[z, \dot z]^\top$, this gives $\begin{bmatrix} 1 & \Delta t \\ 0 & 1 \end{bmatrix}$. With the 2-D state ordered as above, the two coordinates move independently, so $F$ is block-diagonal:
+
+   $$
+   F = \begin{bmatrix}
+   1 & \Delta t & 0 & 0 \\
+   0 & 1 & 0 & 0 \\
+   0 & 0 & 1 & \Delta t \\
+   0 & 0 & 0 & 1
+   \end{bmatrix}.
+   $$
+
+2. $H$ picks out the two positions (components 1 and 3 of the state):
+
+   $$
+   H = \begin{bmatrix}
+   1 & 0 & 0 & 0 \\
+   0 & 0 & 1 & 0
+   \end{bmatrix}.
+   $$
+:::
+
 An aircraft is tracked by a radar that reports noisy positions. The state holds position and velocity in both directions, $\mathbf z_t = [x_t, \dot x_t, y_t, \dot y_t]^\top$, and the dynamics follow Newton's laws with a random acceleration:
 
 $$
@@ -137,6 +169,119 @@ show(fig, height=680)
 - **Velocity is estimated even though it is never measured**, through the position–velocity cross-covariance $\Sigma_{pv}$.
 - The gains converge quickly to a steady state. The velocity gain is small but not zero.
 
+:::::{container} mcq
+In this tracker, the $x$ and $y$ motions are independent and $\mathbf R$ is diagonal. A measurement arrives whose $x$ value is surprising but whose $y$ value is exactly as predicted. What happens to the $y$ estimate?
+
+::::{container} mcq-option correct
+Nothing: the $y$ position and velocity are not corrected.
+:::{container} mcq-why
+Right. With block-diagonal $\mathbf F$, $\mathbf Q$, $\boldsymbol\Sigma_0$ and diagonal $\mathbf R$, the covariance between the $x$ and $y$ blocks stays zero, so the gain has zeros in those places, and the $y$ innovation is zero. The 4-D filter is two independent 2-D filters.
+:::
+::::
+::::{container} mcq-option
+The $y$ position is corrected a little, because all state components are coupled through $\mathbf K$.
+:::{container} mcq-why
+Components are coupled only through non-zero covariances. Here the cross-covariance between the $x$ block and the $y$ block is zero at every step.
+:::
+::::
+::::{container} mcq-option
+Only the $y$ velocity is corrected, through $\Sigma_{pv}$.
+:::{container} mcq-why
+$\Sigma_{pv}$ couples each position with *its own* velocity. The $y$ velocity is corrected only by the $y$ innovation, which is zero.
+:::
+::::
+:::::
+
+Now do one step of a similar tracker by hand.
+
+:::{admonition} Problem 3.4 (problem set): 2-D constant-velocity model: matrix shapes and one update
+:class: note
+State $\mathbf z_t=[x_t,\dot{x}_t,y_t,\dot{y}_t]^\top$ with $\Delta t=1$ and
+
+$$
+\mathbf F=
+\begin{bmatrix}
+1&1&0&0\\
+0&1&0&0\\
+0&0&1&1\\
+0&0&0&1
+\end{bmatrix},
+\qquad
+\mathbf H=
+\begin{bmatrix}
+1&0&0&0\\
+0&0&1&0
+\end{bmatrix}.
+$$
+
+Assume $\mathbf Q=0.1\,\mathbf I_4$, $\mathbf R=\mathrm{diag}(1,4)$, prior $\boldsymbol\mu_{t-1|t-1}=\mathbf 0$, $\boldsymbol\Sigma_{t-1|t-1}=\mathbf I_4$, no control inputs, and measurement $\mathbf y_t=[1, -2]^\top$.
+
+1. Compute $\boldsymbol\mu_{t|t-1}$ and $\boldsymbol\Sigma_{t|t-1}$.
+2. Compute $\hat{\mathbf y}_t$, $\mathbf S_t$ and $\mathbf K_t$.
+3. Compute the updated mean $\boldsymbol\mu_{t|t}$ (you may leave $\boldsymbol\Sigma_{t|t}$ in symbolic form).
+4. Intuition: which coordinate ($x$ or $y$) should be corrected more strongly, and why?
+:::
+
+:::{dropdown} Solution
+1. **Prediction.** $\boldsymbol\mu_{t|t-1}=\mathbf F\,\mathbf 0=\mathbf 0$. Each $2\times2$ block of $\mathbf F\mathbf F^\top$ is $\begin{bmatrix}1&1\\0&1\end{bmatrix}\begin{bmatrix}1&0\\1&1\end{bmatrix}=\begin{bmatrix}2&1\\1&1\end{bmatrix}$, so
+
+   $$
+   \boldsymbol\Sigma_{t|t-1}=\mathbf F\mathbf F^\top+0.1\,\mathbf I=
+   \begin{bmatrix}
+   2.1&1&0&0\\
+   1&1.1&0&0\\
+   0&0&2.1&1\\
+   0&0&1&1.1
+   \end{bmatrix}.
+   $$
+
+   The prediction has created a position–velocity correlation in each coordinate.
+2. **Measurement quantities.** $\hat{\mathbf y}_t=\mathbf H\boldsymbol\mu_{t|t-1}=\mathbf 0$ (a $2\times1$ vector). $\mathbf H\boldsymbol\Sigma_{t|t-1}\mathbf H^\top$ picks the position variances, so
+
+   $$
+   \mathbf S_t=\begin{bmatrix}2.1&0\\0&2.1\end{bmatrix}+\begin{bmatrix}1&0\\0&4\end{bmatrix}=\begin{bmatrix}3.1&0\\0&6.1\end{bmatrix}\ (2\times2),
+   \qquad
+   \mathbf K_t=\boldsymbol\Sigma_{t|t-1}\mathbf H^\top\mathbf S_t^{-1}=
+   \begin{bmatrix}
+   2.1/3.1&0\\
+   1/3.1&0\\
+   0&2.1/6.1\\
+   0&1/6.1
+   \end{bmatrix}\approx
+   \begin{bmatrix}
+   0.677&0\\
+   0.323&0\\
+   0&0.344\\
+   0&0.164
+   \end{bmatrix}\ (4\times2).
+   $$
+3. **Update.** The innovation is $\mathbf y_t-\hat{\mathbf y}_t=[1,-2]^\top$, so
+
+   $$
+   \boldsymbol\mu_{t|t}=\mathbf K_t\begin{bmatrix}1\\-2\end{bmatrix}\approx
+   \begin{bmatrix}0.677\\0.323\\-0.689\\-0.328\end{bmatrix},
+   \qquad
+   \boldsymbol\Sigma_{t|t}=(\mathbf I-\mathbf K_t\mathbf H)\,\boldsymbol\Sigma_{t|t-1}.
+   $$
+4. **Intuition.** The $x$ coordinate is corrected more strongly ($K\approx0.68$ versus $0.34$ for $y$) because its sensor is more accurate ($R_x=1 < R_y=4$) while both predictions are equally uncertain. Both velocities are also corrected, although velocity is never measured, through the position–velocity correlation created by the prediction step.
+:::
+
+```{code-cell} ipython3
+:tags: [hide-cell]
+# Check with code
+F = np.array([[1, 1, 0, 0], [0, 1, 0, 0], [0, 0, 1, 1], [0, 0, 0, 1]], dtype=float)
+H = np.array([[1, 0, 0, 0], [0, 0, 1, 0]], dtype=float)
+Q, R = 0.1 * np.eye(4), np.diag([1.0, 4.0])
+mu, Sigma, y = np.zeros(4), np.eye(4), np.array([1.0, -2.0])
+
+mu_p, Sigma_p = F @ mu, F @ Sigma @ F.T + Q
+S = H @ Sigma_p @ H.T + R
+K = Sigma_p @ H.T @ np.linalg.inv(S)
+mu_post = mu_p + K @ (y - H @ mu_p)
+print("Sigma_pred =\n", Sigma_p, "\nS =\n", S, "\nK =\n", K, "\nmu_post =", mu_post)
+print("Sigma_post =\n", (np.eye(4) - K @ H) @ Sigma_p)
+```
+
 ## Computational complexity
 
 Per time step, with $n_z$ state components and $n_y$ measurement components:
@@ -150,11 +295,66 @@ Per time step, with $n_z$ state components and $n_y$ measurement components:
 
 The total is $O(n_z^3)$ per step with **constant memory** $O(n_z^2)$: only the current $\boldsymbol\mu_{t|t}$ and $\boldsymbol\Sigma_{t|t}$ are stored. Batch inference over all $T$ steps at once would cost $O(T^3 n_z^3)$.
 
+:::::{container} mcq
+A tracker runs for 10 hours instead of 1 hour, with the same model. How do the cost per step and the memory change?
+
+::::{container} mcq-option
+Both grow ten times, because ten times more measurements must be remembered.
+:::{container} mcq-why
+The filter does not store old measurements. Everything it needs from the past is summarized in $\boldsymbol\mu_{t|t}$ and $\boldsymbol\Sigma_{t|t}$.
+:::
+::::
+::::{container} mcq-option correct
+Neither changes; only the total running time grows ten times.
+:::{container} mcq-why
+Right. The cost per step is $O(n_z^3)$ and the memory $O(n_z^2)$, independent of $t$. This is the practical payoff of the Markov assumption and the recursive form.
+:::
+::::
+::::{container} mcq-option
+The cost per step stays the same, but the covariance matrix grows.
+:::{container} mcq-why
+$\boldsymbol\Sigma_{t|t}$ is always $n_z \times n_z$; its size is set by the state, not by time.
+:::
+::::
+:::::
+
 ## Key properties
 
 1. **Optimality.** For linear-Gaussian models the Kalman filter is the minimum mean squared error (MMSE) estimator, the best linear unbiased estimator (BLUE), and the maximum a posteriori (MAP) estimator.
 2. **Consistency.** The innovations are white noise, $\tilde{\mathbf y}_t \sim \mathcal N(\mathbf 0, \mathbf S_t)$, and $\boldsymbol\Sigma_{t|t}$ represents the true uncertainty, provided the model is correct.
 3. **Separability.** Estimation and control can be designed independently. This is the basis of linear quadratic Gaussian (LQG) control.
+
+## Why carry the variance? A decision example
+
+The filter's output is a distribution, not just a number, and decisions often depend on the spread.
+
+:::{admonition} Worked example: same mean, different variance (final revision problem)
+:class: note
+A filter tracks a patient's physiological marker. Treatment is needed if the true value is above 10. Treating when it is not needed costs 1; missing a needed treatment costs 4. Two filters report the same mean but different uncertainty: A gives $\mathcal N(9, 0.5^2)$ and B gives $\mathcal N(9, 2^2)$.
+
+1. For each filter, compute $p = P(z > 10)$.
+2. Which decision minimizes the expected loss for each filter?
+3. How much would perfect knowledge of $z$ be worth in each case?
+:::
+
+:::{dropdown} Solution
+1. A: $p = P(Z > 2) = 0.023$. B: $p = P(Z > 0.5) = 0.31$.
+2. Treating costs $1 - p$ in expectation, not treating costs $4p$, so treat when $p > 0.2$.
+   - A: don't treat (expected loss $4 \times 0.023 = 0.09$, against $0.98$ for treating).
+   - B: treat (expected loss $0.69$, against $1.23$ for not treating).
+3. With perfect knowledge the loss would be 0, so the value of perfect information equals the expected loss of the best decision: $0.09$ for A and $0.69$ for B. For B, another measurement is worth much more.
+
+**Both filters report the same estimate, 9, yet the right decision differs.** A filter that reported only its mean would make the same decision in both cases. This is why the covariance must be honest: an overconfident filter (as in [Tuning and failure modes](06-tuning-failure-modes.md)) leads to wrong decisions, not just wrong error bars.
+:::
+
+```{code-cell} ipython3
+:tags: [hide-cell]
+# Check
+from scipy.stats import norm
+for name, sd in (("A", 0.5), ("B", 2.0)):
+    p = norm.sf(10, loc=9, scale=sd)
+    print(f"{name}: p = {p:.3f}, loss if treat = {1 - p:.3f}, loss if not = {4 * p:.3f}")
+```
 
 ## Limitations and extensions
 
@@ -165,6 +365,29 @@ The Kalman filter assumes linear dynamics and observations, Gaussian noise, and 
 | Nonlinear system | Extended Kalman filter (Jacobians), unscented Kalman filter (sigma points), particle filter (Monte Carlo) |
 | Non-Gaussian noise | Mixture Kalman filters, particle filters |
 | Unknown parameters | Expectation–maximization (EM), adaptive Kalman filtering |
+
+:::::{container} mcq
+For which problem is a standard Kalman filter **least** suitable?
+
+::::{container} mcq-option
+Tracking the level of a tank from a noisy level sensor
+:::{container} mcq-why
+A slowly varying level with additive sensor noise is a textbook linear-Gaussian model.
+:::
+::::
+::::{container} mcq-option
+Estimating position and velocity of a car from GPS positions
+:::{container} mcq-why
+The constant-velocity model with GPS positions is linear, and this is exactly the tracker above.
+:::
+::::
+::::{container} mcq-option correct
+Locating a robot in a building with two identical corridors, from door detections
+:::{container} mcq-why
+Right. The posterior can have two separate peaks (one per corridor), and a single Gaussian cannot represent that; it would put the mean between the corridors, inside a wall. A particle filter or a discrete Bayes filter can.
+:::
+::::
+:::::
 
 ### The extended Kalman filter (EKF)
 
@@ -183,6 +406,57 @@ $$
 $$
 
 The equations are those of the Kalman filter, except that the means are propagated through the nonlinear functions: $\boldsymbol\mu_{t|t-1} = f(\boldsymbol\mu_{t-1|t-1}, \mathbf u_t)$ and $\hat{\mathbf y}_t = h(\boldsymbol\mu_{t|t-1})$. The EKF works well for mildly nonlinear systems but can diverge if the system is highly nonlinear.
+
+```{image} ../../images/kf-ekf.svg
+:alt: Diagram of the extended Kalman filter. The nonlinear functions f and h are linearized at the current estimate by computing their Jacobians. The Jacobians replace F and H in the covariance and gain equations, while the means are passed through the nonlinear functions themselves.
+:class: diagram
+:width: 100%
+```
+
+:::{admonition} Worked example: one EKF update
+:class: note
+A sensor measures the square of the state, $y_t = z_t^2 + r_t$ with $R = 1$. The prediction is $\mu_{t|t-1} = 2$, $\Sigma_{t|t-1} = 0.5$, and the measurement is $y_t = 4.6$. Do one EKF update.
+:::
+
+:::{dropdown} Solution
+- **Linearize** at the prediction: $H_t = \dfrac{dh}{dz}\Big|_{z=2} = 2z\,\Big|_{z=2} = 4$.
+- **Predicted measurement** through the nonlinear function: $\hat y_t = h(2) = 4$; innovation $4.6 - 4 = 0.6$.
+- **Gain:** $S_t = 4 \times 0.5 \times 4 + 1 = 9$, $K_t = 0.5 \times 4 / 9 = 0.222$.
+- **Update:** $\mu_{t|t} = 2 + 0.222 \times 0.6 = 2.133$ and $\Sigma_{t|t} = (1 - 0.222 \times 4) \times 0.5 = 0.056$.
+
+Check: $2.133^2 = 4.55$, close to the measurement. The slope $H_t = 4$ means that a small change in $z$ produces a 4 times larger change in $y$, so the measurement pins $z$ down well. Near $z = 0$ the slope is close to zero, and there both $z$ and $-z$ explain a measurement almost equally well, so the true posterior has two peaks. A linearization cannot see this, and that is the kind of situation where the EKF fails.
+:::
+
+```{code-cell} ipython3
+:tags: [hide-cell]
+# Check
+mu, P, R, y = 2.0, 0.5, 1.0, 4.6
+H = 2 * mu; S = H * P * H + R; K = P * H / S
+print(f"H = {H}, S = {S}, K = {K:.4f}, mu = {mu + K * (y - mu**2):.4f}, P = {(1 - K * H) * P:.4f}")
+```
+
+:::::{container} mcq
+In the EKF, where is the measurement Jacobian $\mathbf H_t$ evaluated?
+
+::::{container} mcq-option
+At the true state $\mathbf z_t$
+:::{container} mcq-why
+The true state is unknown; if we knew it, we would not need a filter.
+:::
+::::
+::::{container} mcq-option correct
+At the predicted mean $\boldsymbol\mu_{t|t-1}$
+:::{container} mcq-why
+Right. It is the best guess available before $\mathbf y_t$ is used. If the prediction is poor, the linearization is poor too, which is one way an EKF can diverge.
+:::
+::::
+::::{container} mcq-option
+At the previous posterior mean $\boldsymbol\mu_{t-1|t-1}$
+:::{container} mcq-why
+That is where the dynamics Jacobian $\mathbf F_t$ is evaluated. The measurement concerns time $t$, so $h$ is linearized at the prediction for time $t$.
+:::
+::::
+:::::
 
 ## Connections to modern machine learning
 

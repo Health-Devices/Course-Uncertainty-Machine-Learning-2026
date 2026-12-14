@@ -1,0 +1,22 @@
+\documentclass[tikz]{standalone}
+\input{diagram-preamble}
+\begin{document}
+\begin{tikzpicture}
+\node[blk=predc, minimum width=3.4cm, minimum height=1.2cm] (pr) at (0,1.1) {\textbf{prediction} $\mu_{t|t-1}$\\ variance $\sigma^2_{t|t-1}$};
+\node[blk=measc, minimum width=3.4cm, minimum height=1.2cm] (me) at (0,-1.1) {\textbf{measurement} $y_t$\\ variance $r$};
+\node[sum, minimum size=8mm] (s) at (4.2,0) {$+$};
+\node[blk=postc, minimum width=3.0cm, minimum height=1.2cm] (po) at (8.0,0) {\textbf{estimate} $\mu_{t|t}$\\ variance $(1-K_t)\,\sigma^2_{t|t-1}$};
+\draw[arr] (pr.east) -- node[pos=0.45, above=2pt, sloped, font=\small, text=predc]{$\times(1-K_t)$} (s);
+\draw[arr] (me.east) -- node[pos=0.45, below=2pt, sloped, font=\small, text=measc]{$\times K_t$} (s);
+\draw[arr] (s) -- (po);
+% gain scale
+\begin{scope}[yshift=-3.0cm, xshift=0.2cm]
+\draw[very thick, draw=muted] (0,0) -- (8,0);
+\foreach \x/\t in {0/0, 4/0.5, 8/1} {\draw[thick, draw=muted] (\x,-0.12) -- (\x,0.12); \node[below, font=\footnotesize] at (\x,-0.15) {$K_t=\t$};}
+\node[above, font=\footnotesize, text=predc, align=center] at (0,0.15) {keep the\\ prediction};
+\node[above, font=\footnotesize, text=muted, align=center] at (4,0.15) {equal trust\\ $\sigma^2_{t|t-1}=r$};
+\node[above, font=\footnotesize, text=measc, align=center] at (8,0.15) {copy the\\ measurement};
+\node[font=\small, text=gainc] at (4,-1.05) {$K_t=\dfrac{\sigma^2_{t|t-1}}{\sigma^2_{t|t-1}+r}$\quad grows with prediction uncertainty, falls with sensor noise};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -19,3 +19,52 @@ table img[alt="Open In Colab"] {
   line-height: 1.5;
   margin-top: 0.6em;
 }
+
+/* ---------- Quick-check multiple-choice questions ---------- */
+/* The MyST {container} directive adds Bootstrap's .container class; undo its width and padding. */
+div.mcq.container, div.mcq .container {
+  max-width: none; width: auto; margin-left: 0; margin-right: 0;
+}
+article div.mcq.container {
+  border: 1px solid var(--pst-color-border, #d0d7de);
+  border-left: 4px solid #6366f1;
+  border-radius: 8px;
+  padding: 0.6em 1em 0.8em;
+  margin: 1.2em 0;
+  background: var(--pst-color-surface, #f8fafc);
+}
+article div.mcq > p:first-of-type { margin-top: 0.2em; }
+.mcq-label {
+  font-size: 0.8em; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #6366f1; margin-bottom: 0.2em;
+}
+.mcq-hint { font-size: 0.85em; color: var(--pst-color-text-muted, #64748b); margin: 0.3em 0 0.4em; }
+article div.mcq > div.mcq-option.container {
+  position: relative;
+  border: 1px solid var(--pst-color-border, #d0d7de);
+  border-radius: 6px;
+  padding: 0.45em 0.8em 0.45em 2.4em;
+  margin: 0.4em 0;
+  cursor: pointer;
+  background: var(--pst-color-background, #fff);
+  transition: border-color 0.15s, background 0.15s;
+}
+article div.mcq > div.mcq-option.container:not(.mcq-chosen):hover,
+article div.mcq > div.mcq-option.container:not(.mcq-chosen):focus { border-color: #6366f1; outline: none; }
+article div.mcq > div.mcq-option.container:focus { outline: none; }
+article div.mcq-option > p { margin: 0; }
+.mcq-letter {
+  position: absolute; left: 0.8em; top: 0.45em;
+  font-weight: 700; color: #6366f1;
+}
+article div.mcq-option div.mcq-why.container {
+  display: none; margin-top: 0.4em; padding: 0; font-size: 0.92em;
+}
+article div.mcq-option.mcq-chosen div.mcq-why.container { display: block; }
+article div.mcq > div.mcq-option.container.mcq-right { border-color: #16a34a; background: rgba(22, 163, 74, 0.08); }
+article div.mcq > div.mcq-option.container.mcq-wrong { border-color: #dc2626; background: rgba(220, 38, 38, 0.07); }
+div.mcq-option.mcq-right .mcq-letter { color: #16a34a; }
+div.mcq-option.mcq-wrong .mcq-letter { color: #dc2626; }
+
+/* Block diagrams: white card so they read in dark mode too */
+img.diagram { background: #fff; border-radius: 10px; padding: 6px; }

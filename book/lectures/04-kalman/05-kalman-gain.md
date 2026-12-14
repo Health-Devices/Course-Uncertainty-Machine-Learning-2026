@@ -36,6 +36,15 @@ $$
 
 The innovation $\tilde{\mathbf y}_t$ is the "surprise" in the measurement. A large gain means trusting the measurement more; a small gain means trusting the prediction more. This chapter looks at the gain in four ways: as the **optimal blend**, as a **ratio of uncertainties**, as something that **does not depend on the data**, and as a sequence that **converges to a steady state**.
 
+In one dimension the update is a weighted average, and the gain is the weight on the measurement:
+
+```{image} ../../images/kf-gain-blend.svg
+:alt: Diagram of the Kalman update as a blend. The prediction, weighted by one minus K, and the measurement, weighted by K, are added to give the estimate. A scale below runs from K equal to 0, keep the prediction, through K equal to 0.5, equal trust, to K equal to 1, copy the measurement.
+:class: diagram
+:width: 85%
+:align: center
+```
+
 ## Why this gain? The minimum-variance blend
 
 Take the scalar case with $H_t=1$. Any blend $\mu_{t|t}=(1-K)\,\mu_{t|t-1}+K\,y_t$ looks reasonable. If the prediction error and the measurement error are independent, the error variance of the blend is
@@ -134,6 +143,35 @@ show(fig, height=430)
 - $\sigma_{t|t-1}^2 \gg r_t$ (uncertain prediction, accurate sensor): $K_t \approx 1$, so $\mu_{t|t} \approx y_t$.
 - Doubling both variances leaves $K_t$ unchanged; only the posterior width doubles.
 
+:::::{container} mcq
+Prediction and sensor are equally uncertain ($\sigma^2_{t|t-1} = r$), so $K_t = 0.5$. You replace the sensor by one whose noise **variance** is four times smaller. What is the new gain (for the same prediction)?
+
+::::{container} mcq-option
+$0.5$, because the prediction has not changed
+:::{container} mcq-why
+The gain depends on the *ratio* of the two variances, and the sensor's variance has changed.
+:::
+::::
+::::{container} mcq-option correct
+$0.8$
+:::{container} mcq-why
+Right. $\lambda = \sigma^2_{t|t-1}/r = 4$, so $K = 4/5 = 0.8$. The filter now trusts the measurement four times as much as the prediction.
+:::
+::::
+::::{container} mcq-option
+$1$, because the sensor is now better than the prediction
+:::{container} mcq-why
+$K = 1$ only for a perfect sensor ($r = 0$). A better but noisy sensor still leaves some weight on the prediction.
+:::
+::::
+::::{container} mcq-option
+$0.25$
+:::{container} mcq-why
+That would correspond to $\lambda = 1/3$, a sensor *worse* than the prediction. A sensor four times worse would give $\lambda = 1/4$ and $K = 0.2$.
+:::
+::::
+:::::
+
 ## A common misconception: "a big surprise increases the gain"
 
 The gain depends on $\boldsymbol\Sigma_{t|t-1}$, $\mathbf H_t$ and $\mathbf R_t$ only, **never on the innovation**. To see this, run the same filter on two data sets that differ only by an outlier at $t=10$:
@@ -180,6 +218,29 @@ show(fig, height=560)
 - **The estimate reacts linearly** to the outlier, and the extra error then decays by a factor $(1-K)$ per step.
 - **This linear reaction is the filter's sensitivity to outliers.** The outlier is many predicted standard deviations away, which is practically impossible under the model, yet it gets the same weight as any other measurement. Its influence grows with its size. Robust filters (gating, heavy-tailed noise models) address exactly this.
 
+:::::{container} mcq
+The outlier had been **twice as large** (16 units instead of 8). How large is the jump in the estimate at $t = 10$?
+
+::::{container} mcq-option
+The same, because the gain is the same
+:::{container} mcq-why
+The gain is the same, but the jump is gain × innovation, and the innovation is twice as large.
+:::
+::::
+::::{container} mcq-option correct
+Twice as large, about $0.27 \times 16 \approx 4.4$
+:::{container} mcq-why
+Right. The update is linear in the measurement, so the influence of an outlier grows without limit as it grows. That is why real trackers reject measurements that are too far from the prediction (gating).
+:::
+::::
+::::{container} mcq-option
+Smaller, because the filter recognizes the outlier as implausible
+:::{container} mcq-why
+A standard Kalman filter has no such mechanism. It never checks whether a measurement is plausible unless you add a gate or a robust noise model.
+:::
+::::
+:::::
+
 ## Extreme cases
 
 **Perfect measurements, $\mathbf R_t \to \mathbf 0$.** $\mathbf K_t\mathbf H_t \to \mathbf I$ on the measured subspace. If $\mathbf H_t$ is square and invertible, $\mathbf K_t \to \mathbf H_t^{-1}$ and $\boldsymbol\mu_{t|t}\to\mathbf H_t^{-1}\mathbf y_t$: the filter trusts the measurement fully.
@@ -189,6 +250,29 @@ show(fig, height=560)
 :::{important}
 A filter with $\mathbf Q_t=\mathbf 0$ eventually **stops listening to measurements**. A small positive $\mathbf Q_t$ is often added on purpose, even for nearly static states. The chapter [Tuning and failure modes](06-tuning-failure-modes.md) shows what goes wrong otherwise.
 :::
+
+:::::{container} mcq
+A thermometer measures the temperature of a large water tank that does not change ($q = 0$), with $r = 4$ and a very vague prior. After 100 measurements, what does the filter's estimate equal?
+
+::::{container} mcq-option correct
+Almost exactly the average of the 100 measurements
+:::{container} mcq-why
+Right. With $q = 0$ and $\sigma_0^2 \to \infty$ the gain is $K_t = 1/t$, which is the recursive formula for a running average. The variance is $r/t = 0.04$.
+:::
+::::
+::::{container} mcq-option
+The last measurement
+:::{container} mcq-why
+That would require $K_t = 1$. Here the gain has fallen to $1/100$.
+:::
+::::
+::::{container} mcq-option
+An exponentially weighted average of the last few measurements
+:::{container} mcq-why
+That is the steady state of a filter with $q > 0$. With $q = 0$ there is no steady gain: every measurement keeps equal weight.
+:::
+::::
+:::::
 
 ## Gain evolution and the steady-state filter
 
@@ -260,3 +344,99 @@ $$
 - $q=r\Rightarrow K_\infty=(\sqrt5-1)/2\approx0.62$, and $q\to0\Rightarrow K_\infty\to0$.
 - The map $P_t\mapsto P_{t+1}$ is increasing with slope $r^2/(P_t+r)^2<1$, so it converges to $P$ from any $\sigma_0^2$.
 :::
+
+:::::{container} mcq
+In the figure, the three curves start from very different prior variances $\sigma_0^2$. What does $\sigma_0^2$ change about the steady-state gain $K_\infty$?
+
+::::{container} mcq-option
+A larger $\sigma_0^2$ gives a larger $K_\infty$.
+:::{container} mcq-why
+A larger $\sigma_0^2$ gives larger gains at the *start*, but the curves meet.
+:::
+::::
+::::{container} mcq-option correct
+Nothing: $K_\infty$ depends only on $q$ and $r$.
+:::{container} mcq-why
+Right. The prior affects only the transient. $K_\infty$ solves $P^2 - qP - qr = 0$, which contains no $\sigma_0^2$.
+:::
+::::
+::::{container} mcq-option
+It decides whether the gain converges at all.
+:::{container} mcq-why
+The recursion converges from any starting variance; the slope of the map is below 1.
+:::
+::::
+:::::
+
+:::{admonition} Problem 3.3 (problem set): Covariance evolution
+:class: note
+Starting with $\Sigma_{0|0} = 100$ (very uncertain), $Q = 0.01$ and $R = 4$ for the scalar random walk $z_{t+1}=z_t+q_t$, $y_t=z_t+r_t$:
+
+1. Compute $\Sigma_{1|0}$ (predicted variance).
+2. Compute $K_1$.
+3. Compute $\Sigma_{1|1}$ (updated variance).
+4. Repeat for $t=2,3,4$ and describe the trend.
+5. At what iteration does steady state occur?
+:::
+
+:::{dropdown} Solution
+1. $\Sigma_{1|0} = \Sigma_{0|0} + Q = 100 + 0.01 = 100.01$.
+2. $K_1 = \dfrac{100.01}{100.01 + 4} \approx 0.9615$.
+3. $\Sigma_{1|1} = (1-K_1)\,\Sigma_{1|0} \approx 0.0385 \times 100.01 \approx 3.85$.
+4. Continuing:
+
+   | $t$ | $\Sigma_{t\mid t-1}$ | $K_t$ | $\Sigma_{t\mid t}$ |
+   |---|---|---|---|
+   | 1 | 100.01 | 0.962 | 3.85 |
+   | 2 | 3.86 | 0.491 | 1.96 |
+   | 3 | 1.97 | 0.330 | 1.32 |
+   | 4 | 1.33 | 0.250 | 1.00 |
+
+   The variance drops sharply at the first measurement (the prior was very uncertain), then more slowly. While $Q$ is negligible, $\Sigma_{t|t}\approx R/t$, the variance of an average of $t$ measurements.
+5. The steady state is reached when the variance added by $Q$ at each prediction balances the reduction from each update. The fixed point is
+
+   $$
+   \Sigma_{\infty|\infty-1}=\frac{Q+\sqrt{Q^2+4QR}}{2}\approx 0.205,
+   \qquad K_\infty\approx 0.049,
+   \qquad \Sigma_{\infty|\infty}\approx 0.195 .
+   $$
+
+   Because $Q$ is small compared with $R$, convergence is slow: the gain is within 5% of $K_\infty$ after about 38 steps and within 1% after about 54.
+:::
+
+```{code-cell} ipython3
+:tags: [hide-cell]
+# Check with code
+S, Q, R = 100.0, 0.01, 4.0
+K_inf = None
+for t in range(1, 61):
+    P = S + Q
+    K = P / (P + R)
+    S = (1 - K) * P
+    if t <= 4 or t in (10, 20, 40, 60):
+        print(f"t={t:2d}: predicted {P:8.4f}, gain {K:.4f}, updated {S:.4f}")
+P_inf = (Q + np.sqrt(Q**2 + 4 * Q * R)) / 2
+print(f"steady state: predicted {P_inf:.4f}, gain {P_inf / (P_inf + R):.4f}")
+```
+
+
+:::{admonition} Worked example: designing the filter for a target gain
+:class: note
+A sensor has noise variance $r = 1$. You want a steady-state filter that moves halfway towards every new measurement, $K_\infty = 0.5$. Which process noise $q$ gives this gain? What is the steady-state estimation variance?
+:::
+
+:::{dropdown} Solution
+$K_\infty = P/(P+r) = 0.5$ requires $P = r = 1$. Put $P = 1$ in the fixed-point equation $P^2 - qP - qr = 0$:
+
+$$
+1 - q - q = 0 \quad\Rightarrow\quad q = 0.5 .
+$$
+
+The steady-state estimation variance is $\sigma^2_{t|t} = (1-K_\infty)P = 0.5$. In practice $q$ is a design knob: it sets how quickly the filter forgets, and therefore its effective memory ($1/K_\infty = 2$ measurements here).
+:::
+
+```{code-cell} ipython3
+:tags: [hide-cell]
+# Check: run the gain recursion with q = 0.5, r = 1
+print("gain after 30 steps:", round(gain_sequence(0.5, 1.0, 100.0)[-1], 4))
+```

@@ -67,7 +67,7 @@ sphinx:
     html_css_files: ["custom.css"]
     # Plotly is loaded once per page for the interactive figures
     # (build_book.sh copies plotly.min.js into book/_static).
-    html_js_files: ["plotly.min.js"]
+    html_js_files: ["plotly.min.js", "quiz.js"]
     mathjax3_config:
       tex:
         macros:

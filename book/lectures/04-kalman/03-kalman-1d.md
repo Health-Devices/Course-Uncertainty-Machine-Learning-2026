@@ -54,6 +54,43 @@ Compared with the matrix filter, $\boldsymbol\mu_{t|t}\to \mu_{t|t}$ and $\bolds
 
 The variance $q_t$ makes uncertainty **grow** over time (prediction). The variance $r_t$ controls how much we **trust** each measurement (update).
 
+### The filter as a feedback loop
+
+Engineers often draw the filter as a block diagram. Written for a general scalar model ($z_t = F z_{t-1} + b + w_t$, $y_t = H z_t + v_t$), it has two separate paths:
+
+```{image} ../../images/kf-1d-loop.svg
+:alt: Block diagram of the one-dimensional Kalman filter. Top, the variance path: the predicted variance, the gain and the updated variance form a loop that uses no data. Bottom, the data path: the measurement minus the predicted measurement gives the innovation, which is multiplied by the gain and added to the predicted mean to give the estimate; the estimate is delayed one step, moved by the dynamics, and fed back as the next predicted mean.
+:class: diagram
+:width: 90%
+:align: center
+```
+
+- The **data path** (bottom) is a feedback loop, like a control system: the filter predicts the next measurement, compares it with the real one, and corrects its estimate by a fraction $K_t$ of the error. This is the structure of a state **observer** in control engineering.
+- The **variance path** (top) contains no data. It decides how large that fraction is.
+
+:::::{container} mcq
+Two engineers run the same 1-D filter (same $q$, $r$, $\sigma_0^2$) on different recordings. One recording is calm, the other full of outliers. At step 20, how do their gains $K_{20}$ compare?
+
+::::{container} mcq-option
+The noisy recording has the larger gain, because the filter has more to correct.
+:::{container} mcq-why
+Large innovations produce large *corrections* $K_t\tilde y_t$, but the gain itself does not see the data.
+:::
+::::
+::::{container} mcq-option
+The noisy recording has the smaller gain, because the filter learns to distrust the sensor.
+:::{container} mcq-why
+A standard Kalman filter cannot learn this: $r$ is fixed, and the variance path has no input from the data. (Adaptive filters that re-estimate $r$ exist, but they are a different algorithm.)
+:::
+::::
+::::{container} mcq-option correct
+They are exactly equal.
+:::{container} mcq-why
+Right. The gain is computed on the variance path, which uses only $q$, $r$ and $\sigma_0^2$. It could have been computed before either recording was made.
+:::
+::::
+:::::
+
 ## The update is a product of two Gaussians
 
 In one dimension there is a shortcut. Bayes' rule says the posterior is proportional to prediction times likelihood:
@@ -103,6 +140,60 @@ print(f"posterior variance < min(prediction, sensor) = {min(var_pred, r)}: {var_
 :::{important}
 $0.0855 < \min(0.13,\ 0.25)$: the posterior is **more certain than both** the prediction and the measurement. Changing $y_t$ would change $\mu_{t|t}$ but **not** $K_t$ or $\sigma^2_{t|t}$. The gain and the variance never depend on the data.
 :::
+
+:::::{container} mcq
+In the worked step, the measurement had been $y_t = 1.4$ instead of $2.6$. What changes?
+
+::::{container} mcq-option
+The gain becomes negative, because the measurement is below the prediction.
+:::{container} mcq-why
+The gain is always between 0 and 1 here. The *innovation* becomes negative ($-0.6$), so the correction points down.
+:::
+::::
+::::{container} mcq-option correct
+Only the mean: $\mu_{t|t} = 2.0 + 0.342 \times (-0.6) = 1.795$. The gain and the variance stay the same.
+:::{container} mcq-why
+Right. The estimate moves down by the same amount it moved up before; $K_t = 0.342$ and $\sigma^2_{t|t} = 0.0855$ do not change.
+:::
+::::
+::::{container} mcq-option
+The mean and the variance both change, because the measurement is further from the truth.
+:::{container} mcq-why
+The filter does not know the truth, and the variance formula $(1-K_t)\sigma^2_{t|t-1}$ contains no measurement.
+:::
+::::
+:::::
+
+:::{admonition} Problem 3.1 with numbers (final revision problem)
+:class: note
+Take the model of Problem 3.1 in [the first chapter](01-bayesian-filtering.md), $z_{t+1}=z_t+q_t$ and $y_t=z_t+r_t$, with $Q=1$, $R=4$, $\hat z_{0|0}=5$, $P_{0|0}=2$. The measurement $y_1=11$ arrives.
+
+1. Compute the prediction $\hat z_{1|0}$, $P_{1|0}$.
+2. Compute the gain, the innovation, $\hat z_{1|1}$ and $P_{1|1}$.
+3. Is the innovation surprisingly large?
+:::
+
+:::{dropdown} Solution
+1. **Predict:** $\hat z_{1|0} = \hat z_{0|0} = 5$ and $P_{1|0} = P_{0|0} + Q = 3$. The best guess is unchanged, but the uncertainty has grown from 2 to 3.
+2. **Update:** $K_1 = 3/(3+4) = 3/7 \approx 0.429$; since $R > P_{1|0}$, the filter trusts the prediction a little more than the measurement. The innovation is $11 - 5 = 6$, so
+
+   $$
+   \hat z_{1|1} = 5 + \tfrac{3}{7}\times 6 \approx 7.57,
+   \qquad
+   P_{1|1} = \big(1-\tfrac37\big)\times 3 = \tfrac{12}{7} \approx 1.71 .
+   $$
+
+   Check with precisions: $1/P_{1|1} = 1/3 + 1/4 = 7/12$. The posterior variance, $1.71$, is smaller than both $3$ and $4$.
+3. The innovation variance is $S_1 = 3 + 4 = 7$, so the innovation is $6/\sqrt 7 \approx 2.3$ standard deviations from zero (normalized innovation squared $36/7 \approx 5.1 > 3.84$, outside the 95% range). One such value proves nothing, but many of them would mean that $Q$ or $R$ is too small. The chapter [Tuning and failure modes](06-tuning-failure-modes.md) turns this into a test.
+:::
+
+```{code-cell} ipython3
+:tags: [hide-cell]
+# Check the numbers
+P, Q, R, z, y = 2.0, 1.0, 4.0, 5.0, 11.0
+P_pred = P + Q; K = P_pred / (P_pred + R)
+print(f"K = {K:.4f}, z = {z + K * (y - z):.4f}, P = {(1 - K) * P_pred:.4f}, NIS = {(y - z)**2 / (P_pred + R):.3f}")
+```
 
 ## Example: tracking the robot
 
@@ -169,6 +260,52 @@ What to look for:
 - $K_t$ starts at about $0.5$ (because $\sigma_0^2=1\approx r$) and settles near $0.2$ within a few steps; the $\pm2\sigma$ band then has constant width.
 - $1/K_\infty\approx5$: the filter behaves like an average over the last five or so measurements, while following the known drift exactly.
 - A noisier sensor lowers the gain, so the filter averages over more measurements; a precise sensor pushes the gain towards 1 and the estimate towards the measurements.
+
+:::::{container} mcq
+The robot is given a new command and now moves twice as fast (the known speed $s$ doubles). What happens to the filter's gain?
+
+::::{container} mcq-option
+It increases, because the robot is harder to follow.
+:::{container} mcq-why
+The known motion is predicted exactly by the term $b_t = s\Delta t$. Only the *unknown* part, the disturbance with variance $q$, creates uncertainty.
+:::
+::::
+::::{container} mcq-option correct
+It does not change.
+:::{container} mcq-why
+Right. A known input moves the mean and adds no uncertainty, so $\sigma^2_{t|t-1}$, and therefore $K_t$, are unchanged.
+:::
+::::
+::::{container} mcq-option
+It decreases, because the prediction is more informative.
+:::{container} mcq-why
+The prediction's uncertainty is set by $q$ and the previous variance, not by how fast the robot moves.
+:::
+::::
+:::::
+
+:::::{container} mcq
+At $r = 1$ the gain settles at $K_\infty \approx 0.2$. Roughly how many recent measurements does the estimate average over?
+
+::::{container} mcq-option
+About 2
+:::{container} mcq-why
+A gain of 0.5 would correspond to about 2. With $K=0.2$ each new measurement gets weight 0.2, and older ones fade by a factor $0.8$ per step.
+:::
+::::
+::::{container} mcq-option correct
+About 5
+:::{container} mcq-why
+Right. The steady-state filter is an exponential moving average with weight $K_\infty$ on the newest measurement; its effective memory is about $1/K_\infty = 5$ steps.
+:::
+::::
+::::{container} mcq-option
+All measurements since the start, equally weighted
+:::{container} mcq-why
+That would happen with $q = 0$ (a static state), where the gain keeps falling like $1/t$. With $q > 0$ old measurements are forgotten.
+:::
+::::
+:::::
 
 ## Check your understanding
 
